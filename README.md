@@ -1,21 +1,21 @@
 # CardCorpus dataset
 
-An open dataset of Pokémon Trading Card Game cards in every
-language they have been printed in: every set, every card, its printings and variants, and
+The most complete record of Pokémon Trading Card Game cards available,
+covering every language they have been printed in: every set, every card, its printings and variants, and
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-11-27**. It holds:
+This snapshot was published on **2026-12-15**. It holds:
 
-- 2,244 sets
-- 223,035 cards
-- 323,887 variants (holo, reverse holo, stamps and the like)
-- 915,703 links between the same card in different languages
-- 20,105 paintings shared across cards
-- 2,761 promo distributions
+- 2,311 sets
+- 229,405 cards
+- 332,421 variants (holo, reverse holo, stamps and the like)
+- 938,359 links between the same card in different languages
+- 20,196 paintings shared across cards
+- 2,793 promo distributions
 - 1,025 Pokémon species
 - 429 characters
-- 495 artists
+- 498 artists
 
 ## Getting it
 
@@ -23,7 +23,7 @@ This snapshot was published on **2026-11-27**. It holds:
 - **Download everything** at once from the
   [latest release](../../releases/latest), always at
   https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
-  (148 MB, 1415 MB unpacked) with a `SHA256SUMS` file.
+  (152 MB, 1472 MB unpacked) with a `SHA256SUMS` file.
 - **Query the live copy** at
   [pokemon.cardcorpus.com/v1/index.json](https://pokemon.cardcorpus.com/v1/index.json).
   It has the same layout and is updated more often than this repository.
@@ -54,6 +54,25 @@ field of every file.
 
 Pictures are not included. Each picture is an id, and `v1/index.json`'s
 `pictures` turns it into an image url.
+
+To download every card picture at once, use
+[cardcorpus/pokemon-card-pictures](https://huggingface.co/datasets/cardcorpus/pokemon-card-pictures)
+on Hugging Face: every picture as a 960 px AVIF beside its card ids, about
+15 GB of Parquet. It is copied from a dataset release, so cards added since
+may be missing.
+
+```sh
+hf download cardcorpus/pokemon-card-pictures --repo-type dataset --local-dir cardcorpus-pictures
+```
+
+## For coding agents
+
+[`skills/cardcorpus/SKILL.md`](skills/cardcorpus/SKILL.md) is an agent
+skill: it tells a coding agent where everything is and how to read it. Add
+it to an agent that reads skills, for example with
+`npx skills add cardcorpus/pokemon-card-dataset`, or copy the folder into
+the agent's skills folder. Any other agent can start from
+https://www.cardcorpus.com/llms.txt.
 
 ## Reporting a mistake
 

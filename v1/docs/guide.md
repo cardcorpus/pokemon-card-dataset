@@ -286,6 +286,33 @@ is a Common. To sort or filter by how showy a card is, look the word up in
 `vocabulary.json`'s `rarity` group for its `tier`, then read that tier's
 `rank` in `rarityTier` (from 0; "holo and up" is a rank of 3 or more).
 
+## Regulation marks
+
+Since Sword & Shield in English (Sun & Moon in Japanese, Korean and
+Chinese), a card prints one capital letter in its bottom corner beside its
+set code: its regulation mark. A card's `regulationMark` is that letter
+(`"G"`). Standard play goes by it, each year's rotation dropping the oldest
+letters. A card that prints no mark has no `regulationMark`. A reprint keeps
+the letter it prints, which can be older than its set's other cards'.
+
+## Format legality
+
+An English card's `legality` says whether it may be played in the
+Standard and Expanded formats today: `{"standard": "legal", "expanded":
+"legal"}`, each `legal`, `banned` or `notLegal`. Standard goes by
+regulation mark (`H`, `I`, `J` since April 2026), Expanded by mark (`D` on)
+or by set (Black & White to Sun & Moon). A Prize Pack or other stamped copy
+is legal where its original is; an older print of a Trainer or Energy card
+is legal wherever a card that plays the same is, and in Expanded so is an
+older print of a Pokémon. Jumbo cards, World Championships deck cards, My First Battle and Trainer Deck A and B cards, and
+Pokémon TCG Classic cards (but its basic Energy) are never legal. Cards on the ban list are `banned`.
+French, German, Italian, Spanish, Portuguese and Latin American Spanish
+cards (and the old Dutch, Russian and Polish ones) have `legality` too, by
+the same rules: each is an English card in translation, so it is legal where
+that English card is. Japanese, Korean, Chinese, Thai and Indonesian cards,
+which have their own organizers' formats, have no `legality` yet, and
+Unlimited isn't given.
+
 ## Release dates
 
 `released.date` is when something first came out, as precisely as is
@@ -302,6 +329,12 @@ of cards across sets is already in this order.
 A picture is an id, 32 hex digits. `index.json`'s `pictures` turns it into
 a url: `sized` with `{id}` and a `{width}` from `widths` (240, 480 or
 960 px, AVIF). Show the smallest variant at least as wide as you draw it.
+
+To download every card picture at once, use
+[cardcorpus/pokemon-card-pictures](https://huggingface.co/datasets/cardcorpus/pokemon-card-pictures)
+on Hugging Face: every picture as a 960 px AVIF beside its card ids, about
+15 GB of Parquet. It is copied from a dataset release, so cards added since
+may be missing. Fetch single pictures from the image host.
 
 Pictures belong to variants. A card's `picture.front.image` is the picture
 to show for the card, and `picture.front.of` names the variant it is a
@@ -488,6 +521,11 @@ trainer's rule line into its text. Where a source leaves out a Pokémon's stage 
 evolves from, it is taken from the same card's English print when the
 Pokémon's evolution line agrees.
 
+A Pokémon that other cards evolve from has `evolvesTo` beside its `text`:
+the names of its catalog's cards that print "Evolves from" its name
+(Charmeleon: Charizard, Charizard ex, Mega Charizard X ex, …). It is the
+printed text read the other way round, so it names cards, not species.
+
 ## Pieces
 
 A LEGEND or V-UNION is printed in pieces, each its own card. Each piece
@@ -621,6 +659,24 @@ product that prices it (`tcgplayer: {product, subtype}`, `cardmarket:
 {product, reverseHolo?}`). `index.json`'s `marketplaces` turns a product
 id into a link. Only a set with at least one paired card has a file;
 `marketplaces.json` lists them.
+
+## pokemontcg.io ids
+
+`ids/pokemontcg-io.json` is for moving data saved under pokemontcg.io's
+card ids (`base1-4`, `sv3pt5-25`) onto ours. Its `cards` give each of
+those ids with our card as a pointer, or with one variant of it where
+pokemontcg.io lists that variant as a card of its own:
+
+```json
+"base1-4": { "$kind": "card", "set": "english/base-set", "id": "4" }
+```
+
+Each id names one card of ours, and no card of ours has two. A card can
+be in another catalog than English where pokemontcg.io lists a card
+printed only in another language (`dpp-DP54` is a French card). An id
+that is not in the file has no card of ours: it names a card that was
+never released. Many of our English cards have no pokemontcg.io id, such
+as stamped copies and Prize Pack cards, which are cards of their own here.
 
 ## Prices
 

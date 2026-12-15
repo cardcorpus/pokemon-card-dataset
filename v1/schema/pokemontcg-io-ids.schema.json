@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CardCorpus cards for pokemontcg.io ids",
+  "description": "The card of ours for each card id pokemontcg.io uses, for moving data saved under those ids: each id as pokemontcg.io writes it, with a pointer to our card, or to its one variant where pokemontcg.io lists that variant as a card of its own. An id that is not here has no card of ours paired with it (https://pokemon.cardcorpus.com/v1/docs/guide.md#pokemontcgio-ids).",
+  "type": "object",
+  "required": [
+    "cardCount",
+    "cards"
+  ],
+  "properties": {
+    "cardCount": {
+      "description": "How many pokemontcg.io ids the file pairs.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "cards": {
+      "description": "Each pokemontcg.io card id (`base1-4`, `sv3pt5-25`), with the card or variant of ours it is. No two ids name the same card.",
+      "type": "object",
+      "additionalProperties": {
+        "description": "Our card, or our variant, by pointer.",
+        "type": "object",
+        "x-cc": {
+          "ref": [
+            "card",
+            "variant"
+          ]
+        },
+        "required": [
+          "$kind",
+          "set",
+          "id"
+        ],
+        "properties": {
+          "$kind": {
+            "description": "What the pointer points at: `card` or `variant`. index.json's `pointers` say where to find it (https://pokemon.cardcorpus.com/v1/docs/guide.md#pointers).",
+            "enum": [
+              "card",
+              "variant"
+            ]
+          },
+          "set": {
+            "description": "The set's id (sets/{catalog}.json).",
+            "type": "string"
+          },
+          "card": {
+            "description": "The card's id, unique in its set. On a `variant`: the card it is of.",
+            "type": "string"
+          },
+          "id": {
+            "description": "The card's id in its set, or on a `variant`, the variant's id among its card's.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

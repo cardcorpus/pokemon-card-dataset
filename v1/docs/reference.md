@@ -203,6 +203,10 @@ One set: its description, tell, print runs, versions and links, and every card w
 | `cards[].defaultVariant` | string | The variant that stands for the card where one must (prices, a tile): by id in `variants`. Whose photo the card's picture is can be another variant's: read `picture.front.of` for that. |
 | `cards[].painting`? | pointer → painting | The painting it prints, where another card prints it too. Its file (paintings/{id}.json) holds the card's links: the same card in other languages, the card it reprints and its reprints, and its parallels, with every card they name (https://pokemon.cardcorpus.com/v1/docs/guide.md#links). |
 | `cards[].painting.id` | string | The painting's own id, which never changes: its first print's English name and a short code, such as `charizard-k3f9`. Where it was first printed is `firstPrint`'s to say, corrected there when research finds an earlier print. |
+| `cards[].regulationMark`? | string | The regulation mark the card prints in its bottom corner, one capital letter ("D", "G"): Standard play goes by it (https://pokemon.cardcorpus.com/v1/docs/guide.md#regulation-marks). Absent where the card prints none (cards before Sword & Shield in English, before Sun & Moon in Japanese and the other Asian languages; basic Energy) or no source gives it yet. |
+| `cards[].legality`? | object | Whether the card may be played in the Play! Pokémon Standard and Expanded formats today, by the official rules: its regulation mark or set, the reprint rule and the ban list (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality). English cards and their translations (French, German, Italian, Spanish, Portuguese, Latin American Spanish, and old Dutch, Russian and Polish prints); the Japanese, Korean, Chinese, Thai and Indonesian catalogs have none yet. |
+| `cards[].legality.standard` | `legal`, `banned`, `notLegal` | legal, banned (legal by the other rules but on the ban list) or notLegal. |
+| `cards[].legality.expanded` | `legal`, `banned`, `notLegal` | legal, banned (legal by the other rules but on the ban list) or notLegal. |
 | `cards[].description`? | object | What we wrote about the card, for people to read (https://pokemon.cardcorpus.com/v1/docs/guide.md#descriptions). |
 | `cards[].description.text` | string | The text; paragraphs are split by a blank line. |
 | `cards[].tell`? | object | How to tell this card's print where it differs from its set's `tell`. |
@@ -880,6 +884,18 @@ The ids of the sets that have a file in marketplaces/, in order (https://pokemon
 | `sets` | list of string | The set ids, in the sets' order (sets/{catalog}.json, catalog by catalog). |
 | `hashes` | map of string | Each set's marketplace file's hash: the first 16 hex digits of its text's SHA-256, so a reader reloads only the files that changed. |
 
+## CardCorpus cards for pokemontcg.io ids
+
+`/v1/schema/pokemontcg-io-ids.schema.json`
+
+The card of ours for each card id pokemontcg.io uses, for moving data saved under those ids: each id as pokemontcg.io writes it, with a pointer to our card, or to its one variant where pokemontcg.io lists that variant as a card of its own. An id that is not here has no card of ours paired with it (https://pokemon.cardcorpus.com/v1/docs/guide.md#pokemontcgio-ids).
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `cardCount` | integer | How many pokemontcg.io ids the file pairs. |
+| `cards` | map of pointer → card or variant | Each pokemontcg.io card id (`base1-4`, `sv3pt5-25`), with the card or variant of ours it is. No two ids name the same card. |
+| `cards.{key}.id` | string | The card's id in its set, or on a `variant`, the variant's id among its card's. |
+
 ## CardCorpus marketplace ids of a set
 
 `/v1/schema/marketplaces.schema.json`
@@ -1108,6 +1124,7 @@ What each card of a set prints, word for word: names, levels, attacks, abilities
 | `cards[].text.resistance[].value`? | string | The value as printed (`-30`); empty where none is printed. |
 | `cards[].text.retreat`? | integer | How many retreat symbols are printed. |
 | `cards[].text.flavor`? | string or null | The Pokédex text, where printed. |
+| `cards[].evolvesTo`? | list of string | On a Pokémon others evolve from: the names of the cards in its catalog that print "Evolves from" its name, each once, spelled as most of them print it. A Charmeleon's lists every Charizard card that evolves from Charmeleon (Charizard, Charizard ex, Mega Charizard X ex, …). It is the catalog's printed text read the other way round, so it grows as cards are added (https://pokemon.cardcorpus.com/v1/docs/guide.md#printed-text). |
 | `cards[].checked` | `agreed`, `judged`, `picture`, `source` | How the text is known: `agreed`, a blind read of the picture matches the text other transcriptions give on every part; `judged`, they differed and each difference was settled by a closer look at the picture; `picture`, only the picture read gives it; `source`, a card list gives it and it is not yet checked against the card (languages other than English). |
 | `cards[].unsure`? | list of string | Parts a closer look could not settle; `text` keeps the read. |
 
