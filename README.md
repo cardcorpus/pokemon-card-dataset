@@ -7,10 +7,10 @@ shared paintings, Pokémon and characters, artists, distributions).
 
 This snapshot was published on **2026-12-15**. It holds:
 
-- 2,311 sets
-- 229,405 cards
-- 332,421 variants (holo, reverse holo, stamps and the like)
-- 938,359 links between the same card in different languages
+- 2,314 sets
+- 229,441 cards
+- 332,457 variants (holo, reverse holo, stamps and the like)
+- 938,503 links between the same card in different languages
 - 20,196 paintings shared across cards
 - 2,793 promo distributions
 - 1,025 Pokémon species
@@ -23,7 +23,7 @@ This snapshot was published on **2026-12-15**. It holds:
 - **Download everything** at once from the
   [latest release](../../releases/latest), always at
   https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
-  (152 MB, 1472 MB unpacked) with a `SHA256SUMS` file.
+  (152 MB, 1473 MB unpacked) with a `SHA256SUMS` file.
 - **Query the live copy** at
   [pokemon.cardcorpus.com/v1/index.json](https://pokemon.cardcorpus.com/v1/index.json).
   It has the same layout and is updated more often than this repository.
