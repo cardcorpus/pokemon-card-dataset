@@ -896,6 +896,94 @@ The card of ours for each card id pokemontcg.io uses, for moving data saved unde
 | `cards` | map of pointer → card or variant | Each pokemontcg.io card id (`base1-4`, `sv3pt5-25`), with the card or variant of ours it is. No two ids name the same card. |
 | `cards.{key}.id` | string | The card's id in its set, or on a `variant`, the variant's id among its card's. |
 
+## CardCorpus cards for TCGplayer ids
+
+`/v1/schema/tcgplayer-ids.schema.json`
+
+The card of ours for each TCGplayer product we pair, for data saved under TCGplayer product ids (a price feed's, a collection export's): each product id, with a pointer to our card, or to its one variant where the card sells as more than one product and only that variant sells as this one. The same pairings, set by set and with each variant's subtype, are in marketplaces/{set}.json. A product that is not here has no card of ours paired with it (https://pokemon.cardcorpus.com/v1/docs/guide.md#marketplace-ids).
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `cardCount` | integer | How many TCGplayer products the file pairs. |
+| `cards` | map of pointer → card or variant | Each TCGplayer product id (`42382`), with the card or variant of ours it sells. A card can sell as more than one product: Base Set's Charizard as its Unlimited print and as its 1st Edition and Shadowless one. |
+| `cards.{key}.id` | string | The card's id in its set, or on a `variant`, the variant's id among its card's. |
+
+## CardCorpus cards for Cardmarket ids
+
+`/v1/schema/cardmarket-ids.schema.json`
+
+The card of ours for each Cardmarket product we pair, for data saved under Cardmarket product ids: each product id, with a pointer to our card, or to its one variant where the card sells as more than one product and only that variant sells as this one. Cardmarket sells a card's European prints as one product, which pairs with the English card; their own cards name it in their counterparts. The same pairings, set by set, are in marketplaces/{set}.json. A product that is not here has no card of ours paired with it (https://pokemon.cardcorpus.com/v1/docs/guide.md#marketplace-ids).
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `cardCount` | integer | How many Cardmarket products the file pairs. |
+| `cards` | map of pointer → card or variant | Each Cardmarket product id (`273699`), with the card or variant of ours it sells. |
+| `cards.{key}.id` | string | The card's id in its set, or on a `variant`, the variant's id among its card's. |
+
+## CardCorpus cards for TCGdex ids
+
+`/v1/schema/tcgdex-ids.schema.json`
+
+The card of ours for each TCGdex card we pair, for data saved under TCGdex's card ids: by TCGdex's language code, each card id as TCGdex writes it, with a pointer to our card. TCGdex gives the English and European prints of a set one id (`swsh3-136`), and the Japanese, Korean, Chinese, Thai and Indonesian ones another (`SV2a-001`), so an id names a card only with its language: `fr` and `swsh3-136` are our French card, `en` and `swsh3-136` our English one. An id that is not here has no card of ours paired with it (https://pokemon.cardcorpus.com/v1/docs/guide.md#tcgdex-ids).
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `cardCount` | integer | How many TCGdex card ids the file pairs, in every language. |
+| `cards` | map of map of pointer → card or variant | TCGdex's language codes (`en`, `ja`, `zh-cn`, `ko`, `zh-tw`, `th`, `id`, `fr`, `de`, `it`, `es`, `pt`, `es-mx`), in that order, each with its card ids. |
+| `cards.{key}.{key}.id` | string | The card's id in its set, or on a `variant`, the variant's id among its card's. |
+
+## pokemontcg.io ids no CardCorpus card holds
+
+`/v1/schema/pokemontcg-io-unpaired.schema.json`
+
+Every pokemontcg.io card id that ids/pokemontcg-io.json does not pair, with why, so a project moving off pokemontcg.io knows what each of its saved ids that finds no card of ours is (https://pokemon.cardcorpus.com/v1/docs/guide.md#unpaired-ids). With ids/pokemontcg-io.json it accounts for every card id pokemontcg.io lists.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `checkedCount` | integer | How many pokemontcg.io ids `checked` holds. |
+| `notYetCount` | integer | How many pokemontcg.io ids `notYet` holds. |
+| `checked` | map of string | The ids we checked and found no card of ours is, and none will be: a card never printed in that language (only ever in the online game there), never released at all, or one listing for several of our cards. Each with why. Each pokemontcg.io card id (`bwp-BW77`). |
+| `notYet` | map of string | The ids not paired yet: a card we don't hold yet, or one we hold and haven't paired. A later release may pair them. Each with what we know: whether its set is paired with one of ours. Each pokemontcg.io card id (`bwp-BW77`). |
+
+## TCGplayer ids no CardCorpus card holds
+
+`/v1/schema/tcgplayer-unpaired.schema.json`
+
+Every TCGplayer product id of a Pokémon card that ids/tcgplayer.json does not pair, with why (https://pokemon.cardcorpus.com/v1/docs/guide.md#unpaired-ids). With ids/tcgplayer.json it accounts for every card product TCGplayer lists for Pokémon and Pokémon Japan.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `checkedCount` | integer | How many TCGplayer ids `checked` holds. |
+| `notYetCount` | integer | How many TCGplayer ids `notYet` holds. |
+| `checked` | map of string | The ids we checked and found no card of ours is, and none will be: a card never printed in that language (only ever in the online game there), never released at all, or one listing for several of our cards. Each with why. Each TCGplayer product id (`42382`). |
+| `notYet` | map of string | The ids not paired yet: a card we don't hold yet, or one we hold and haven't paired. A later release may pair them. Each with what we know: whether its set is paired with one of ours. Each TCGplayer product id (`42382`). |
+
+## Cardmarket ids no CardCorpus card holds
+
+`/v1/schema/cardmarket-unpaired.schema.json`
+
+Every Cardmarket product id of a Pokémon card that ids/cardmarket.json does not pair, with why (https://pokemon.cardcorpus.com/v1/docs/guide.md#unpaired-ids). With ids/cardmarket.json it accounts for every card product Cardmarket lists for Pokémon.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `checkedCount` | integer | How many Cardmarket ids `checked` holds. |
+| `notYetCount` | integer | How many Cardmarket ids `notYet` holds. |
+| `checked` | map of string | The ids we checked and found no card of ours is, and none will be: a card never printed in that language (only ever in the online game there), never released at all, or one listing for several of our cards. Each with why. Each Cardmarket product id (`273699`). |
+| `notYet` | map of string | The ids not paired yet: a card we don't hold yet, or one we hold and haven't paired. A later release may pair them. Each with what we know: whether its set is paired with one of ours. Each Cardmarket product id (`273699`). |
+
+## TCGdex ids no CardCorpus card holds
+
+`/v1/schema/tcgdex-unpaired.schema.json`
+
+Every TCGdex card id that ids/tcgdex.json does not pair, with why, keyed as ids/tcgdex.json is: by TCGdex's language code, then the card id (https://pokemon.cardcorpus.com/v1/docs/guide.md#unpaired-ids). With ids/tcgdex.json it accounts for every card TCGdex lists in its languages, Pokémon TCG Pocket's aside.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `checkedCount` | integer | How many TCGdex ids `checked` holds. |
+| `notYetCount` | integer | How many TCGdex ids `notYet` holds. |
+| `checked` | map of map of string | The ids we checked and found no card of ours is, and none will be: a card never printed in that language (only ever in the online game there), never released at all, or one listing for several of our cards. Each with why. Each TCGdex card id in its language (`smp-SM04`). |
+| `notYet` | map of map of string | The ids not paired yet: a card we don't hold yet, or one we hold and haven't paired. A later release may pair them. Each with what we know: whether its set is paired with one of ours. Each TCGdex card id in its language (`smp-SM04`). |
+
 ## CardCorpus marketplace ids of a set
 
 `/v1/schema/marketplaces.schema.json`

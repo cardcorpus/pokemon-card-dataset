@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TCGdex ids no CardCorpus card holds",
+  "description": "Every TCGdex card id that ids/tcgdex.json does not pair, with why, keyed as ids/tcgdex.json is: by TCGdex's language code, then the card id (https://pokemon.cardcorpus.com/v1/docs/guide.md#unpaired-ids). With ids/tcgdex.json it accounts for every card TCGdex lists in its languages, Pokémon TCG Pocket's aside.",
+  "type": "object",
+  "required": [
+    "checkedCount",
+    "notYetCount",
+    "checked",
+    "notYet"
+  ],
+  "properties": {
+    "checkedCount": {
+      "description": "How many TCGdex ids `checked` holds.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "notYetCount": {
+      "description": "How many TCGdex ids `notYet` holds.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "checked": {
+      "description": "The ids we checked and found no card of ours is, and none will be: a card never printed in that language (only ever in the online game there), never released at all, or one listing for several of our cards. Each with why. Each TCGdex card id in its language (`smp-SM04`).",
+      "type": "object",
+      "additionalProperties": {
+        "description": "TCGdex's language codes, in ids/tcgdex.json's order, each with its card ids.",
+        "type": "object",
+        "additionalProperties": {
+          "description": "Why it isn't paired, in a sentence.",
+          "type": "string"
+        }
+      }
+    },
+    "notYet": {
+      "description": "The ids not paired yet: a card we don't hold yet, or one we hold and haven't paired. A later release may pair them. Each with what we know: whether its set is paired with one of ours. Each TCGdex card id in its language (`smp-SM04`).",
+      "type": "object",
+      "additionalProperties": {
+        "description": "TCGdex's language codes, in ids/tcgdex.json's order, each with its card ids.",
+        "type": "object",
+        "additionalProperties": {
+          "description": "Why it isn't paired, in a sentence.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

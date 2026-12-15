@@ -1,6 +1,6 @@
 {
   "name": "CardCorpus",
-  "description": "Open Pokémon TCG dataset (sets, cards, Pokémon, and the links between them) as a static JSON API. Each picture is an id on our image mirror; `pictures` turns one into the url of a copy 240, 480 or 960 px wide. TCGplayer and Cardmarket product ids are in marketplaces/, `marketplaces` turns them into links, and `prices` names where each set's daily prices are served; ids/pokemontcg-io.json gives the card of ours for each pokemontcg.io card id, for moving from that API; other sources' ids are excluded. `files` lists every file with its JSON Schema, `pointers` how to find what a pointer points at, and `moved.json` every published address that no longer resolves.",
+  "description": "Open Pokémon TCG dataset (sets, cards, Pokémon, and the links between them) as a static JSON API. Each picture is an id on our image mirror; `pictures` turns one into the url of a copy 240, 480 or 960 px wide. TCGplayer and Cardmarket product ids are in marketplaces/, `marketplaces` turns them into links, and `prices` names where each set's daily prices are served; ids/ gives the card of ours for each id of another dataset, one file each: pokemontcg-io.json for pokemontcg.io's card ids, for moving from that API, tcgplayer.json and cardmarket.json for the marketplaces' product ids, and tcgdex.json for TCGdex's card ids, by language, each with an -unpaired.json file giving why each of its ids no card of ours holds isn't paired; other sources' ids are excluded. `files` lists every file with its JSON Schema, `pointers` how to find what a pointer points at, and `moved.json` every published address that no longer resolves.",
   "version": "2.0.0",
   "docs": {
     "guide": "docs/guide.md",
@@ -324,6 +324,34 @@
     {
       "file": "ids/pokemontcg-io.json",
       "schema": "schema/pokemontcg-io-ids.schema.json"
+    },
+    {
+      "file": "ids/tcgplayer.json",
+      "schema": "schema/tcgplayer-ids.schema.json"
+    },
+    {
+      "file": "ids/cardmarket.json",
+      "schema": "schema/cardmarket-ids.schema.json"
+    },
+    {
+      "file": "ids/tcgdex.json",
+      "schema": "schema/tcgdex-ids.schema.json"
+    },
+    {
+      "file": "ids/pokemontcg-io-unpaired.json",
+      "schema": "schema/pokemontcg-io-unpaired.schema.json"
+    },
+    {
+      "file": "ids/tcgplayer-unpaired.json",
+      "schema": "schema/tcgplayer-unpaired.schema.json"
+    },
+    {
+      "file": "ids/cardmarket-unpaired.json",
+      "schema": "schema/cardmarket-unpaired.schema.json"
+    },
+    {
+      "file": "ids/tcgdex-unpaired.json",
+      "schema": "schema/tcgdex-unpaired.schema.json"
     },
     {
       "file": "collections.json",

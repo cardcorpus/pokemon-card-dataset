@@ -660,6 +660,27 @@ product that prices it (`tcgplayer: {product, subtype}`, `cardmarket:
 id into a link. Only a set with at least one paired card has a file;
 `marketplaces.json` lists them.
 
+To go the other way, from a product id you already hold (a price feed's,
+a collection export's) to our card, `ids/tcgplayer.json` and
+`ids/cardmarket.json` give every product we pair in one file. Their
+`cards` give each product id with our card as a pointer, or with one
+variant of it where the card sells as more than one product and only that
+variant sells as this one:
+
+```json
+"42382": { "$kind": "variant", "set": "english/base-set", "card": "4", "id": "unlimited-holo" },
+"106999": { "$kind": "card", "set": "english/base-set", "id": "4" }
+```
+
+TCGplayer sells Base Set's Charizard as two products: 42382, its Unlimited
+holo, and 106999, its 1st Edition and Shadowless prints, whose subtype
+(`1st-edition-holofoil`, `unlimited-holofoil`) `marketplaces/{set}.json`
+pairs with each variant. Cardmarket sells a card's European prints as one
+product, which pairs with the English card; the French, German and other
+cards name it in their counterparts. A product that is not in a file has no
+card of ours paired with it; `ids/tcgplayer-unpaired.json` and
+`ids/cardmarket-unpaired.json` say why for each ([Unpaired ids](#unpaired-ids)).
+
 ## pokemontcg.io ids
 
 `ids/pokemontcg-io.json` is for moving data saved under pokemontcg.io's
@@ -674,9 +695,60 @@ pokemontcg.io lists that variant as a card of its own:
 Each id names one card of ours, and no card of ours has two. A card can
 be in another catalog than English where pokemontcg.io lists a card
 printed only in another language (`dpp-DP54` is a French card). An id
-that is not in the file has no card of ours: it names a card that was
-never released. Many of our English cards have no pokemontcg.io id, such
-as stamped copies and Prize Pack cards, which are cards of their own here.
+that is not in the file has no card of ours: `ids/pokemontcg-io-unpaired.json`
+says why ([Unpaired ids](#unpaired-ids)). Many of our English cards have no
+pokemontcg.io id, such as stamped copies and Prize Pack cards, which are
+cards of their own here.
+
+## TCGdex ids
+
+`ids/tcgdex.json` is for data saved under TCGdex's card ids. TCGdex gives
+the English, French, German, Italian, Spanish and Portuguese prints of a
+set the same card id (`swsh3-136`), and the Japanese, Korean, Chinese, Thai
+and Indonesian prints another (`SV2a-001`), so an id names a card only
+with its language. `cards` is keyed by TCGdex's language code first, then
+by its card id, each with our card as a pointer:
+
+```json
+"en": { "swsh3-136": { "$kind": "card", "set": "english/darkness-ablaze", "id": "136" } },
+"fr": { "swsh3-136": { "$kind": "card", "set": "french/darkness-ablaze", "id": "136" } }
+```
+
+The languages are TCGdex's codes: `en`, `ja`, `zh-cn`, `ko`, `zh-tw`, `th`,
+`id`, `fr`, `de`, `it`, `es`, `pt` and `es-mx` (our Latin American
+Spanish). Each id names one card of ours. Where TCGdex numbers a card
+otherwise than it prints (a few Korean and Japanese secret rares), the id
+is paired by what TCGdex says the card is, its name, so the pointer can
+name a card with another number. TCGdex also lists seven Traditional
+Chinese sets under `zh-cn`; their ids point at our Traditional Chinese
+cards. An id that is not in the file has no card of ours paired with it:
+`ids/tcgdex-unpaired.json` says why ([Unpaired ids](#unpaired-ids)).
+
+## Unpaired ids
+
+Beside each file of `ids/` is one that accounts for the rest of that
+dataset's ids: `ids/pokemontcg-io-unpaired.json`,
+`ids/tcgplayer-unpaired.json`, `ids/cardmarket-unpaired.json` and
+`ids/tcgdex-unpaired.json`. Together with its pairings file it holds every
+card id the dataset lists, so an id you hold is in one or the other. Each
+id is in one of two groups, keyed as its pairings file is (TCGdex's by
+language first), with why in a sentence:
+
+```json
+"checked": { "fr": { "smp-SM04": "Never printed in French: in French this promo was only in the Pokémon TCG Live app." } },
+"notYet": { "de": { "swsh4-64": "Not paired yet: no card in our german/vivid-voltage is paired with it." } }
+```
+
+- `checked`: we looked, and no card of ours is this id, nor will be. The
+  card was never printed in that language (in many cases it was only ever
+  in the online game there), never released at all, or the id is one
+  listing for several of our cards.
+- `notYet`: not paired yet. Most often we don't hold that card, or that set
+  in that language, yet; sometimes we hold it and haven't paired it. The
+  reason says whether its set is paired with one of ours, and which. A
+  later release may pair it, and then it moves to the pairings file.
+
+`checkedCount` and `notYetCount` count each group.
 
 ## Prices
 

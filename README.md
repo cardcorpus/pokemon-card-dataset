@@ -23,7 +23,7 @@ This snapshot was published on **2026-12-15**. It holds:
 - **Download everything** at once from the
   [latest release](../../releases/latest), always at
   https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
-  (152 MB, 1473 MB unpacked) with a `SHA256SUMS` file.
+  (154 MB, 1496 MB unpacked) with a `SHA256SUMS` file.
 - **Query the live copy** at
   [pokemon.cardcorpus.com/v1/index.json](https://pokemon.cardcorpus.com/v1/index.json).
   It has the same layout and is updated more often than this repository.

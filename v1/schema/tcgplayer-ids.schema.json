@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CardCorpus cards for TCGplayer ids",
+  "description": "The card of ours for each TCGplayer product we pair, for data saved under TCGplayer product ids (a price feed's, a collection export's): each product id, with a pointer to our card, or to its one variant where the card sells as more than one product and only that variant sells as this one. The same pairings, set by set and with each variant's subtype, are in marketplaces/{set}.json. A product that is not here has no card of ours paired with it (https://pokemon.cardcorpus.com/v1/docs/guide.md#marketplace-ids).",
+  "type": "object",
+  "required": [
+    "cardCount",
+    "cards"
+  ],
+  "properties": {
+    "cardCount": {
+      "description": "How many TCGplayer products the file pairs.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "cards": {
+      "description": "Each TCGplayer product id (`42382`), with the card or variant of ours it sells. A card can sell as more than one product: Base Set's Charizard as its Unlimited print and as its 1st Edition and Shadowless one.",
+      "type": "object",
+      "additionalProperties": {
+        "description": "Our card, or our variant, by pointer.",
+        "type": "object",
+        "x-cc": {
+          "ref": [
+            "card",
+            "variant"
+          ]
+        },
+        "required": [
+          "$kind",
+          "set",
+          "id"
+        ],
+        "properties": {
+          "$kind": {
+            "description": "What the pointer points at: `card` or `variant`. index.json's `pointers` say where to find it (https://pokemon.cardcorpus.com/v1/docs/guide.md#pointers).",
+            "enum": [
+              "card",
+              "variant"
+            ]
+          },
+          "set": {
+            "description": "The set's id (sets/{catalog}.json).",
+            "type": "string"
+          },
+          "card": {
+            "description": "The card's id, unique in its set. On a `variant`: the card it is of.",
+            "type": "string"
+          },
+          "id": {
+            "description": "The card's id in its set, or on a `variant`, the variant's id among its card's.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
