@@ -204,9 +204,9 @@ One set: its description, tell, print runs, versions and links, and every card w
 | `cards[].painting`? | pointer → painting | The painting it prints, where another card prints it too. Its file (paintings/{id}.json) holds the card's links: the same card in other languages, the card it reprints and its reprints, and its parallels, with every card they name (https://pokemon.cardcorpus.com/v1/docs/guide.md#links). |
 | `cards[].painting.id` | string | The painting's own id, which never changes: its first print's English name and a short code, such as `charizard-k3f9`. Where it was first printed is `firstPrint`'s to say, corrected there when research finds an earlier print. |
 | `cards[].regulationMark`? | string | The regulation mark the card prints in its bottom corner, one capital letter ("D", "G"): Standard play goes by it (https://pokemon.cardcorpus.com/v1/docs/guide.md#regulation-marks). Absent where the card prints none (cards before Sword & Shield in English, before Sun & Moon in Japanese and the other Asian languages; basic Energy) or no source gives it yet. |
-| `cards[].legality`? | object | Whether the card may be played in the Play! Pokémon Standard and Expanded formats today, by the official rules: its regulation mark or set, the reprint rule and the ban list (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality). English cards and their translations (French, German, Italian, Spanish, Portuguese, Latin American Spanish, and old Dutch, Russian and Polish prints); the Japanese, Korean, Chinese, Thai and Indonesian catalogs have none yet. |
-| `cards[].legality.standard` | `legal`, `banned`, `notLegal` | legal, banned (legal by the other rules but on the ban list) or notLegal. |
-| `cards[].legality.expanded` | `legal`, `banned`, `notLegal` | legal, banned (legal by the other rules but on the ban list) or notLegal. |
+| `cards[].legality`? | object | Whether the card may be played in its organizer's formats today, by the official rules (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality). Each catalog's cards are judged by the organizer that sells them, under the keys formats.json gives that catalog: Play! Pokémon's Standard and Expanded for the English cards and their translations (French, German, Italian, Spanish, Portuguese, Latin American Spanish, and old Dutch, Russian and Polish prints); The Pokémon Company's Standard and Extra for the Japanese cards, its Standard and Asia-wide format for the Traditional Chinese, Thai and Indonesian ones, Pokémon Shanghai's Standard and Open for the Simplified Chinese, and Pokémon Korea's Standard for the Korean (`expanded` is always notLegal there: Korea runs no wider format). |
+| `cards[].legality.standard` | `legal`, `banned`, `notLegal` | The organizer's Standard: legal, banned (legal by the other rules but on the ban list) or notLegal. |
+| `cards[].legality.expanded` | `legal`, `banned`, `notLegal` | The organizer's wider format (Expanded, Extra, Asia-wide or Open; notLegal where it runs none): legal, banned (legal by the other rules but on the ban list) or notLegal. |
 | `cards[].description`? | object | What we wrote about the card, for people to read (https://pokemon.cardcorpus.com/v1/docs/guide.md#descriptions). |
 | `cards[].description.text` | string | The text; paragraphs are split by a blank line. |
 | `cards[].tell`? | object | How to tell this card's print where it differs from its set's `tell`. |
@@ -276,6 +276,27 @@ One set: its description, tell, print runs, versions and links, and every card w
 | `cards[].printRuns[].id` | string | The variant's id, unique among its card's variants. |
 | `cards[].play`? | pointer → play | The cards that play the same as it, whatever their picture, where there are others: the same name and text that works the same, so one may stand in for another in a deck. Its file (plays/{id}.json) lists them all. English cards only, for now (https://pokemon.cardcorpus.com/v1/docs/guide.md#plays). |
 | `cards[].play.id` | string | The play's own id: its cards' English name and a short code, such as `switch-4175`. It stays the same as cards join the play. |
+
+## CardCorpus formats
+
+`/v1/schema/formats.schema.json`
+
+The tournament formats each catalog's cards are judged by, as the official rules stood on `asOf`. Each catalog has one organizer: Play! Pokémon for the English cards and their translations, The Pokémon Company for the Japanese cards and (in Asia) the Traditional Chinese, Thai and Indonesian ones, Pokémon Korea for the Korean and Pokémon Shanghai for the Simplified Chinese. A card's `legality` has a key for each of its catalog's formats here, the format's `id`, and is notLegal under a key whose format the organizer doesn't run (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality).
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `asOf` | string (date) | The day the rules were last checked against the organizers' pages. |
+| `catalogCount` | integer | How many catalogs; always present, 0 included. |
+| `catalogs` | list of object | Every catalog whose cards have `legality`, in the catalogs' order. |
+| `catalogs[].catalog` | vocabulary `catalog` | The catalog. |
+| `catalogs[].organizer` | string | Who sets the rules its cards are played by: "Play! Pokémon", "The Pokémon Company (Japan)", "The Pokémon Company (Asia)", "Pokémon Korea", "Pokémon Shanghai". |
+| `catalogs[].formats` | list of object | Its formats, each a key of its cards' `legality`. |
+| `catalogs[].formats[].id` | `standard`, `expanded` | The key in a card's `legality`: "standard" or "expanded". |
+| `catalogs[].formats[].name` | string | Its name in English: "Standard", "Expanded", "Extra", "Asia-wide", "Open". |
+| `catalogs[].formats[].printedName`? | string | Its name in the catalog's language, as the organizer writes it: "スタンダード", "标准赛制". |
+| `catalogs[].formats[].marks` | list of string | The regulation marks it takes by their own print (none for a format that goes by series). Older cards can be legal too, by the organizer's reprint rule or list of older cards. |
+| `catalogs[].formats[].eras`? | list of string | The eras (series) every card of which it takes, but its banned cards, for a format that goes by series. |
+| `catalogs[].formats[].since`? | string (date) | When it last rotated: the day these marks became its marks. |
 
 ## CardCorpus eras
 

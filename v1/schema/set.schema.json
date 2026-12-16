@@ -802,7 +802,7 @@
               "pattern": "^[A-Z]$"
             },
             "legality": {
-              "description": "Whether the card may be played in the Play! Pokémon Standard and Expanded formats today, by the official rules: its regulation mark or set, the reprint rule and the ban list (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality). English cards and their translations (French, German, Italian, Spanish, Portuguese, Latin American Spanish, and old Dutch, Russian and Polish prints); the Japanese, Korean, Chinese, Thai and Indonesian catalogs have none yet.",
+              "description": "Whether the card may be played in its organizer's formats today, by the official rules (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality). Each catalog's cards are judged by the organizer that sells them, under the keys formats.json gives that catalog: Play! Pokémon's Standard and Expanded for the English cards and their translations (French, German, Italian, Spanish, Portuguese, Latin American Spanish, and old Dutch, Russian and Polish prints); The Pokémon Company's Standard and Extra for the Japanese cards, its Standard and Asia-wide format for the Traditional Chinese, Thai and Indonesian ones, Pokémon Shanghai's Standard and Open for the Simplified Chinese, and Pokémon Korea's Standard for the Korean (`expanded` is always notLegal there: Korea runs no wider format).",
               "type": "object",
               "required": [
                 "standard",
@@ -810,7 +810,7 @@
               ],
               "properties": {
                 "standard": {
-                  "description": "legal, banned (legal by the other rules but on the ban list) or notLegal.",
+                  "description": "The organizer's Standard: legal, banned (legal by the other rules but on the ban list) or notLegal.",
                   "type": "string",
                   "enum": [
                     "legal",
@@ -819,7 +819,7 @@
                   ]
                 },
                 "expanded": {
-                  "description": "legal, banned (legal by the other rules but on the ban list) or notLegal.",
+                  "description": "The organizer's wider format (Expanded, Extra, Asia-wide or Open; notLegal where it runs none): legal, banned (legal by the other rules but on the ban list) or notLegal.",
                   "type": "string",
                   "enum": [
                     "legal",
@@ -1562,10 +1562,10 @@
       "enum": [
         "ja",
         "en",
+        "fr",
         "de",
         "it",
         "ko",
-        "fr",
         "es",
         "pt",
         "zh-Hant",
@@ -1726,8 +1726,8 @@
         "vertical_line_holo",
         "dusk_ball",
         "reverse_cosmos_holo",
-        "love_ball",
         "sheen_holo",
+        "love_ball",
         "friend_ball",
         "quick_ball",
         "team_rocket_logo_mirror_holo",

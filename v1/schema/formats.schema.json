@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CardCorpus formats",
+  "description": "The tournament formats each catalog's cards are judged by, as the official rules stood on `asOf`. Each catalog has one organizer: Play! Pokémon for the English cards and their translations, The Pokémon Company for the Japanese cards and (in Asia) the Traditional Chinese, Thai and Indonesian ones, Pokémon Korea for the Korean and Pokémon Shanghai for the Simplified Chinese. A card's `legality` has a key for each of its catalog's formats here, the format's `id`, and is notLegal under a key whose format the organizer doesn't run (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality).",
+  "type": "object",
+  "required": [
+    "asOf",
+    "catalogCount",
+    "catalogs"
+  ],
+  "properties": {
+    "asOf": {
+      "description": "The day the rules were last checked against the organizers' pages.",
+      "type": "string",
+      "format": "date"
+    },
+    "catalogCount": {
+      "description": "How many catalogs; always present, 0 included.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "catalogs": {
+      "description": "Every catalog whose cards have `legality`, in the catalogs' order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "x-cc": {
+          "label": "catalog"
+        },
+        "required": [
+          "catalog",
+          "organizer",
+          "formats"
+        ],
+        "properties": {
+          "catalog": {
+            "description": "The catalog.",
+            "x-cc": {
+              "vocabulary": "catalog"
+            },
+            "allOf": [
+              {
+                "$ref": "#/$defs/vocabulary.catalog"
+              }
+            ]
+          },
+          "organizer": {
+            "description": "Who sets the rules its cards are played by: \"Play! Pokémon\", \"The Pokémon Company (Japan)\", \"The Pokémon Company (Asia)\", \"Pokémon Korea\", \"Pokémon Shanghai\".",
+            "type": "string"
+          },
+          "formats": {
+            "description": "Its formats, each a key of its cards' `legality`.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "x-cc": {
+                "label": "name"
+              },
+              "required": [
+                "id",
+                "name",
+                "marks"
+              ],
+              "properties": {
+                "id": {
+                  "description": "The key in a card's `legality`: \"standard\" or \"expanded\".",
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "expanded"
+                  ]
+                },
+                "name": {
+                  "description": "Its name in English: \"Standard\", \"Expanded\", \"Extra\", \"Asia-wide\", \"Open\".",
+                  "type": "string"
+                },
+                "printedName": {
+                  "description": "Its name in the catalog's language, as the organizer writes it: \"スタンダード\", \"标准赛制\".",
+                  "type": "string"
+                },
+                "marks": {
+                  "description": "The regulation marks it takes by their own print (none for a format that goes by series). Older cards can be legal too, by the organizer's reprint rule or list of older cards.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z]$"
+                  }
+                },
+                "eras": {
+                  "description": "The eras (series) every card of which it takes, but its banned cards, for a format that goes by series.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "since": {
+                  "description": "When it last rotated: the day these marks became its marks.",
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "vocabulary.catalog": {
+      "title": "Catalog",
+      "description": "Every value of vocabulary.json's `catalog`.",
+      "type": "string",
+      "enum": [
+        "english",
+        "japanese",
+        "zh-hans",
+        "korean",
+        "zh-hant",
+        "thai",
+        "indonesian",
+        "french",
+        "german",
+        "italian",
+        "spanish",
+        "portuguese",
+        "latin-american-spanish",
+        "dutch",
+        "russian",
+        "polish"
+      ]
+    }
+  }
+}

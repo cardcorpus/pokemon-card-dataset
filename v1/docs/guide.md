@@ -309,9 +309,15 @@ Pokémon TCG Classic cards (but its basic Energy) are never legal. Cards on the 
 French, German, Italian, Spanish, Portuguese and Latin American Spanish
 cards (and the old Dutch, Russian and Polish ones) have `legality` too, by
 the same rules: each is an English card in translation, so it is legal where
-that English card is. Japanese, Korean, Chinese, Thai and Indonesian cards,
-which have their own organizers' formats, have no `legality` yet, and
-Unlimited isn't given.
+that English card is. Unlimited isn't given.
+
+Japanese, Korean, Chinese, Thai and Indonesian cards are played by their own
+organizers' rules, so their `legality` gives their organizer's Standard
+and its wider format under the same keys: `expanded` is Japan's Extra, the
+Asia-wide format, or China's Open, each by series with its own ban list.
+Korea runs no wider format, so a Korean card's `expanded` is always
+`notLegal`. `formats.json` names each catalog's organizer and formats, the
+marks or eras each takes, and since when.
 
 ## Release dates
 
