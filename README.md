@@ -5,7 +5,7 @@ covering every language they have been printed in: every set, every card, its pr
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-12-16**. It holds:
+This snapshot was published on **2026-12-20**. It holds:
 
 - 2,344 sets
 - 230,404 cards
@@ -23,7 +23,7 @@ This snapshot was published on **2026-12-16**. It holds:
 - **Download everything** at once from the
   [latest release](../../releases/latest), always at
   https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
-  (154 MB, 1510 MB unpacked) with a `SHA256SUMS` file.
+  (155 MB, 1525 MB unpacked) with a `SHA256SUMS` file.
 - **Query the live copy** at
   [pokemon.cardcorpus.com/v1/index.json](https://pokemon.cardcorpus.com/v1/index.json).
   It has the same layout and is updated more often than this repository.
