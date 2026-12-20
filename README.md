@@ -9,7 +9,7 @@ This snapshot was published on **2026-12-20**. It holds:
 
 - 2,344 sets
 - 230,404 cards
-- 333,420 variants (holo, reverse holo, stamps and the like)
+- 333,778 variants (holo, reverse holo, stamps and the like)
 - 942,759 links between the same card in different languages
 - 20,206 paintings shared across cards
 - 2,794 promo distributions
