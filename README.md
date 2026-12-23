@@ -17,6 +17,38 @@ This snapshot was published on **2026-12-22.2**. It holds:
 - 429 characters
 - 498 artists
 
+## Coverage
+
+How much of each language is filled in, as of this snapshot:
+
+| Language | Sets | Cards | Picture | Rarity | Illustrator | Card text |
+|---|---:|---:|---:|---:|---:|---:|
+| English | 324 | 25,336 | 99% | 98% | 97% | 99.9% |
+| Japanese | 451 | 28,519 | 99% | 92% | 96% | 76% |
+| Simplified Chinese | 141 | 13,485 | 100% | 96% | 98% | 91% |
+| Korean | 283 | 20,590 | 99.5% | 87% | 96% | 92% |
+| Traditional Chinese | 137 | 15,206 | 93% | 94% | 98% | 90% |
+| Thai | 105 | 13,375 | 90% | 87% | 97% | 70% |
+| Indonesian | 96 | 14,064 | 93% | 90% | 99% | 87% |
+| French | 184 | 21,035 | 95% | 99.7% | 98% | 77% |
+| German | 179 | 21,022 | 93% | 99.5% | 98% | 77% |
+| Italian | 176 | 20,786 | 83% | 98% | 98% | 77% |
+| Spanish | 126 | 17,434 | 92% | 99% | 98% | 89% |
+| Portuguese | 113 | 15,958 | 94% | 100% | 99% | 72% |
+| Latin American Spanish | 15 | 2,241 | 100% | 100% | 98% | 93% |
+| Dutch | 3 | 228 | 100% | 100% | 100% | 0% |
+| Russian | 10 | 1,073 | 96% | 100% | 99% | 0% |
+| Polish | 2 | 240 | 83% | 100% | 100% | 0% |
+| **All** | 2,345 | 230,592 | 95% | 95% | 98% | 83% |
+
+**Picture** counts cards with a picture of their own. **Rarity** and
+**Illustrator** include cards that were checked and print none. **Card text**
+counts cards whose attacks, abilities and rules are recorded; outside English,
+most of it hasn't been checked against the card yet.
+
+The [coverage page](https://pennysleeve.app/coverage) has the latest numbers in more detail, and
+lists the sets known to be printed in a language but not added yet.
+
 ## Getting it
 
 - **Browse** the files here, under [`v1/`](v1/).
