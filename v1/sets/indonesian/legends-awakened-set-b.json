@@ -28,7 +28,7 @@
       "catalog": "thai",
       "relation": "equivalent",
       "direction": "incoming",
-      "sameCardCount": 216
+      "sameCardCount": 217
     },
     {
       "$kind": "set",
@@ -200,6 +200,14 @@
     },
     {
       "$kind": "set",
+      "id": "korean/sun-moon-promos",
+      "catalog": "korean",
+      "relation": "merged_into",
+      "direction": "incoming",
+      "sameCardCount": 13
+    },
+    {
+      "$kind": "set",
       "id": "korean/rainbow-that-brightens-the-darkness",
       "catalog": "korean",
       "relation": "merged_into",
@@ -209,14 +217,6 @@
     {
       "$kind": "set",
       "id": "korean/sun-moon-enhanced-expansion-pack",
-      "catalog": "korean",
-      "relation": "merged_into",
-      "direction": "incoming",
-      "sameCardCount": 12
-    },
-    {
-      "$kind": "set",
-      "id": "korean/sun-moon-promos",
       "catalog": "korean",
       "relation": "merged_into",
       "direction": "incoming",
@@ -240,15 +240,15 @@
     },
     {
       "$kind": "set",
-      "id": "korean/decidueye-gx-incineroar-gx-primarina-gx-starter-sets",
+      "id": "korean/gx-battle-boost",
       "catalog": "korean",
       "relation": "merged_into",
       "direction": "incoming",
-      "sameCardCount": 7
+      "sameCardCount": 8
     },
     {
       "$kind": "set",
-      "id": "korean/gx-battle-boost",
+      "id": "korean/decidueye-gx-incineroar-gx-primarina-gx-starter-sets",
       "catalog": "korean",
       "relation": "merged_into",
       "direction": "incoming",
@@ -538,12 +538,13 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "004",
-      "name": "Ho-oh Bersinar",
+      "name": "Ho-oh Berkilau",
       "englishName": "Shining Ho-Oh",
       "number": {
         "printed": "004/171",
         "short": "004"
       },
+      "rarity": "Shining Rare",
       "regulationMark": "A",
       "legality": {
         "standard": "notLegal",
@@ -570,14 +571,32 @@
           "name": "Ho-Oh"
         }
       ],
+      "picture": {
+        "front": {
+          "image": "a05fc40969fdcbffc01ee2ea25ba24b6",
+          "of": {
+            "$kind": "variant",
+            "set": "indonesian/legends-awakened-set-b",
+            "card": "004",
+            "id": "plain"
+          }
+        }
+      },
       "variants": [
         {
           "id": "plain",
           "name": "Standard",
-          "role": "standard"
+          "role": "standard",
+          "finish": "holo",
+          "picture": {
+            "front": {
+              "image": "a05fc40969fdcbffc01ee2ea25ba24b6"
+            }
+          }
         }
       ],
-      "defaultVariant": "plain"
+      "defaultVariant": "plain",
+      "painting": { "$kind": "painting", "id": "shining-ho-oh-em3a" }
     },
     {
       "$kind": "card",
@@ -3627,7 +3646,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "052",
-      "name": "Volcanion Bersinar",
+      "name": "Volcanion Berkilau",
       "englishName": "Shining Volcanion",
       "number": {
         "printed": "052/171",
@@ -4605,7 +4624,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "067",
-      "name": "Mew Bersinar",
+      "name": "Mew Berkilau",
       "englishName": "Shining Mew",
       "number": {
         "printed": "067/171",
@@ -4989,7 +5008,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "073",
-      "name": "Jirachi Bersinar",
+      "name": "Jirachi Berkilau",
       "englishName": "Shining Jirachi",
       "number": {
         "printed": "073/171",
@@ -13482,7 +13501,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "208",
-      "name": "Energy Recycler",
+      "name": "Energi Recycle",
       "englishName": "Energy Recycler",
       "number": {
         "printed": "208/171",
@@ -13490,7 +13509,7 @@
       },
       "rarity": "Ultra Rare (UR)",
       "legality": {
-        "standard": "notLegal",
+        "standard": "legal",
         "expanded": "legal"
       },
       "cardType": "trainer",
@@ -13538,7 +13557,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "209",
-      "name": "Crushing Hammer",
+      "name": "Crush Hammer",
       "englishName": "Crushing Hammer",
       "number": {
         "printed": "209/171",
@@ -13546,7 +13565,7 @@
       },
       "rarity": "Ultra Rare (UR)",
       "legality": {
-        "standard": "notLegal",
+        "standard": "legal",
         "expanded": "legal"
       },
       "cardType": "trainer",
@@ -13594,7 +13613,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "210",
-      "name": "Nest Ball",
+      "name": "Bola Nest",
       "englishName": "Nest Ball",
       "number": {
         "printed": "210/171",
@@ -13650,7 +13669,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "211",
-      "name": "Choice Band",
+      "name": "Ikat Kepala Pilihan",
       "englishName": "Choice Band",
       "number": {
         "printed": "211/171",
@@ -13706,7 +13725,7 @@
       "$kind": "card",
       "set": "indonesian/legends-awakened-set-b",
       "id": "212",
-      "name": "Warp Energy",
+      "name": "Energi Tukar",
       "englishName": "Warp Energy",
       "number": {
         "printed": "212/171",
