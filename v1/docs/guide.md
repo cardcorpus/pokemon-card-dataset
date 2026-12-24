@@ -350,6 +350,55 @@ that variant's. `picture.front.watermark` names whose watermark a picture
 carries, `picture.back.image` is a photo of an unusual back, and
 `oversized: true` marks a jumbo.
 
+## Foil
+
+A variant's `foil` holds what you need to draw its holo foil catching the
+light:
+
+```json
+"foil": {
+  "effect": "sv_ultra",
+  "area": "etched",
+  "image": "8a41…",
+  "mask": "c07e…",
+  "etch": "51d0…"
+}
+```
+
+`image` is a digital render of the variant, usually 733 by 1024. `mask` lies over
+it, stretched to the same box, usually at half its size: white where the card shines, black where it
+doesn't, grey where it partly does. `etch`, on textured cards only, is the
+texture the shine follows. All three are picture ids, turned into urls like
+any other ([Pictures](#pictures)). Draw the foil over `image`, not over
+`picture`: a scan or photo is cut differently, and the mask won't line up.
+
+`effect` names how it shines. How you draw each is up to you.
+
+| `effect` | On |
+| --- | --- |
+| `flat_silver` | Reverse holos, Ascended Heroes' energy-symbol variants: a plain sheen, no rainbow |
+| `sv_holo` | Holo Rares and holo promos |
+| `sun_pillar` | Double Rares, Ultra Rares, Illustration Rares, many promos: thin slanted rays |
+| `sv_ultra` | Special Illustration Rares, Hyper Rares, textured ex |
+| `sv_ultra_scodix` | Paldean Fates' gold Hyper Rares, with raised parts |
+| `ultra_gold_rainbow` | Mega Hyper Rares |
+| `rainbow` | 30th Celebration's holos, Prismatic Evolutions' Poké Ball and Master Ball variants |
+| `cosmos` | Cosmos holos: dots and circles |
+| `tinsel` | Tinsel holos: short level strands |
+| `cracked_ice` | Cracked ice holos: shards |
+| `ace_foil` | ACE SPEC Rares |
+| `pikachu`, `rgb` | 30th Celebration's Pikachu Rares and RGB Rare Mews |
+| `stamped` | Cards where only the stamp shines |
+
+More may come; draw one you don't know as a plain sheen.
+
+Most foil variants from Scarlet & Violet on have one. In Japanese, Korean, Thai,
+Indonesian and Chinese it is the foil of the same card's English variant in the
+same finish, fitted to that language's picture. No `foil` on a holo means we
+have no mask for it, not that it doesn't shine: older cards, Asian cards whose
+finish was never printed in English, and Black Bolt's and White Flare's Poké
+Ball and Master Ball variants have none.
+
 ## Which link is which
 
 A card's links say one of two things about another card.

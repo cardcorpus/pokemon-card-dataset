@@ -264,6 +264,12 @@ One set: its description, tell, print runs, versions and links, and every card w
 | `cards[].variants[].picture.front.watermark`? | string | Whose watermark the picture carries, where it carries one. |
 | `cards[].variants[].picture.back`? | object | Its back, where that is unlike the usual one. |
 | `cards[].variants[].picture.back.image` | picture id | The picture's id. |
+| `cards[].variants[].foil`? | object | Where its foil is and how it shines, for drawing it lit; only on foil variants we have a mask for, from Scarlet & Violet on, in English and the European and Latin American languages (https://pokemon.cardcorpus.com/v1/docs/guide.md#foil). |
+| `cards[].variants[].foil.effect` | string | How it shines: `flat_silver` (a reverse holo's plain sheen), `sv_holo`, `sun_pillar`, `cosmos`, … The guide lists them; draw one you don't know as a plain sheen (https://pokemon.cardcorpus.com/v1/docs/guide.md#foil). |
+| `cards[].variants[].foil.area` | string | Where the foil is, in a word: `reverse` (all but the art), `holo` (the art, or the whole of a full-art card), `etched` or `cold_foil_etched` (the whole card, textured), `stamped` (the stamp). The mask says it exactly. |
+| `cards[].variants[].foil.image` | picture id | The picture the mask fits: a digital render of the variant. It may not be the variant's own `picture`, so draw the foil over this one. |
+| `cards[].variants[].foil.mask` | picture id | The foil over `image`, usually at half its size: white where the card shines, black where it doesn't, grey where it partly does. |
+| `cards[].variants[].foil.etch`? | picture id | A textured card's etching, over `image` at its size, for the shine to follow. Absent on a smooth card. |
 | `cards[].variants[].description`? | object | What we wrote about the variant, for people to read (https://pokemon.cardcorpus.com/v1/docs/guide.md#descriptions). |
 | `cards[].variants[].description.text` | string | The text; paragraphs are split by a blank line. |
 | `cards[].variants[].distributions`? | list of pointer → distribution | How the variant was handed out beyond its set's own `distributions`: each distribution by its pointer, with its name and category, and `as` and `region` where they apply. |

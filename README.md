@@ -5,12 +5,12 @@ covering every language they have been printed in: every set, every card, its pr
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-12-23**. It holds:
+This snapshot was published on **2026-12-24**. It holds:
 
 - 2,345 sets
 - 230,617 cards
-- 335,189 variants (holo, reverse holo, stamps and the like)
-- 944,823 links between the same card in different languages
+- 335,671 variants (holo, reverse holo, stamps and the like)
+- 944,844 links between the same card in different languages
 - 20,213 paintings shared across cards
 - 3,258 promo distributions
 - 1,025 Pokémon species
@@ -23,22 +23,22 @@ How much of each language is filled in, as of this snapshot:
 
 | Language | Sets | Cards | Picture | Rarity | Illustrator | Card text |
 |---|---:|---:|---:|---:|---:|---:|
-| English | 324 | 25,336 | 99.7% | 100% | 99.9% | 99.9% |
+| English | 324 | 25,336 | 99.8% | 100% | 99.9% | 99.9% |
 | Japanese | 451 | 28,519 | 99.7% | 99.9% | 99.9% | 93% |
 | Simplified Chinese | 141 | 13,485 | 100% | 100% | 100% | 98% |
 | Korean | 283 | 20,591 | 99.5% | 99% | 99.9% | 96% |
 | Traditional Chinese | 137 | 15,230 | 99.5% | 100% | 99.9% | 96% |
 | Thai | 105 | 13,375 | 97% | 100% | 99% | 89% |
 | Indonesian | 96 | 14,064 | 98% | 100% | 99.9% | 95% |
-| French | 184 | 21,035 | 99.8% | 100% | 100% | 99.7% |
-| German | 179 | 21,022 | 99% | 100% | 100% | 99% |
+| French | 184 | 21,035 | 99.9% | 100% | 100% | 99.7% |
+| German | 179 | 21,022 | 99.7% | 100% | 100% | 99% |
 | Italian | 176 | 20,786 | 99% | 100% | 100% | 93% |
 | Spanish | 126 | 17,434 | 99% | 100% | 100% | 99% |
-| Portuguese | 113 | 15,958 | 97% | 100% | 100% | 94% |
+| Portuguese | 113 | 15,958 | 98% | 100% | 100% | 94% |
 | Latin American Spanish | 15 | 2,241 | 100% | 100% | 100% | 99.9% |
 | Dutch | 3 | 228 | 100% | 100% | 100% | 100% |
-| Russian | 10 | 1,073 | 96% | 100% | 100% | 10% |
-| Polish | 2 | 240 | 88% | 100% | 100% | 10% |
+| Russian | 10 | 1,073 | 97% | 100% | 100% | 10% |
+| Polish | 2 | 240 | 94% | 100% | 100% | 10% |
 | **All** | 2,345 | 230,617 | 99% | 99.9% | 99.9% | 96% |
 
 **Picture** counts cards with a picture of their own. **Rarity** and
@@ -55,7 +55,7 @@ lists the sets known to be printed in a language but not added yet.
 - **Download everything** at once from the
   [latest release](../../releases/latest), always at
   https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
-  (162 MB, 1569 MB unpacked) with a `SHA256SUMS` file.
+  (164 MB, 1578 MB unpacked) with a `SHA256SUMS` file.
 - **Query the live copy** at
   [pokemon.cardcorpus.com/v1/index.json](https://pokemon.cardcorpus.com/v1/index.json).
   It has the same layout and is updated more often than this repository.
