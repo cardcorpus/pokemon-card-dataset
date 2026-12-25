@@ -5,12 +5,12 @@ covering every language they have been printed in: every set, every card, its pr
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-12-25**. It holds:
+This snapshot was published on **2026-12-25.2**. It holds:
 
-- 2,346 sets
-- 230,697 cards
-- 335,790 variants (holo, reverse holo, stamps and the like)
-- 945,244 links between the same card in different languages
+- 2,349 sets
+- 230,733 cards
+- 335,826 variants (holo, reverse holo, stamps and the like)
+- 945,373 links between the same card in different languages
 - 20,213 paintings shared across cards
 - 3,258 promo distributions
 - 1,025 Pokémon species
@@ -35,11 +35,11 @@ How much of each language is filled in, as of this snapshot:
 | Italian | 176 | 20,786 | 99% | 100% | 100% | 93% |
 | Spanish | 126 | 17,434 | 99% | 100% | 100% | 99% |
 | Portuguese | 113 | 15,958 | 98% | 100% | 100% | 94% |
-| Latin American Spanish | 16 | 2,321 | 100% | 100% | 100% | 99.9% |
+| Latin American Spanish | 19 | 2,357 | 99.8% | 100% | 100% | 98% |
 | Dutch | 3 | 228 | 100% | 100% | 100% | 100% |
 | Russian | 10 | 1,073 | 97% | 100% | 100% | 10% |
 | Polish | 2 | 240 | 94% | 100% | 100% | 10% |
-| **All** | 2,346 | 230,697 | 99% | 99.9% | 99.9% | 96% |
+| **All** | 2,349 | 230,733 | 99% | 99.9% | 99.9% | 96% |
 
 **Picture** counts cards with a picture of their own. **Rarity** and
 **Illustrator** include cards that were checked and print none. **Card text**
@@ -55,7 +55,7 @@ lists the sets known to be printed in a language but not added yet.
 - **Download everything** at once from the
   [latest release](../../releases/latest), always at
   https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
-  (164 MB, 1578 MB unpacked) with a `SHA256SUMS` file.
+  (164 MB, 1579 MB unpacked) with a `SHA256SUMS` file.
 - **Query the live copy** at
   [pokemon.cardcorpus.com/v1/index.json](https://pokemon.cardcorpus.com/v1/index.json).
   It has the same layout and is updated more often than this repository.
