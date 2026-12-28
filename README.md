@@ -5,7 +5,7 @@ covering every language they have been printed in: every set, every card, its pr
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-12-28**. It holds:
+This snapshot was published on **2026-12-28.2**. It holds:
 
 - 2,349 sets
 - 231,308 cards
