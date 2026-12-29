@@ -161,7 +161,7 @@
       "catalog": "zh-hans",
       "relation": "merged_into",
       "direction": "incoming",
-      "sameCardCount": 22
+      "sameCardCount": 23
     },
     {
       "$kind": "set",
@@ -10342,6 +10342,31 @@
             "image": "a3dc24091727e309c3e076653685361e",
             "mask": "2b354687dab31cbd508d14f5230e0c7c"
           }
+        },
+        {
+          "id": "non-holo",
+          "name": "Non-holo",
+          "role": "special",
+          "finish": "non_holo",
+          "differsFromStandard": {
+            "finish": "non_holo"
+          },
+          "tell": {
+            "text": "No foil anywhere on the card."
+          },
+          "picture": {
+            "front": {
+              "image": "f65e878bc57f5804e7d976172d469b35"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "pokemon-league-battle-box-october-2026",
+              "name": "Pokémon League Battle Box (October 2026)",
+              "category": "program"
+            }
+          ]
         }
       ],
       "defaultVariant": "holo",
@@ -13281,6 +13306,37 @@
               "id": "best-buy",
               "name": "Best Buy",
               "category": "retailer_promotion"
+            }
+          ]
+        },
+        {
+          "id": "non-holo",
+          "name": "Non-holo",
+          "role": "special",
+          "finish": "non_holo",
+          "differsFromStandard": {
+            "finish": "non_holo"
+          },
+          "tell": {
+            "text": "No foil anywhere on the card."
+          },
+          "picture": {
+            "front": {
+              "image": "fb38dc09f396d881f9e2e1cdef51b116",
+              "of": {
+                "$kind": "variant",
+                "set": "english/journey-together",
+                "card": "136",
+                "id": "holo"
+              }
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "pokemon-league-battle-box-october-2026",
+              "name": "Pokémon League Battle Box (October 2026)",
+              "category": "program"
             }
           ]
         }

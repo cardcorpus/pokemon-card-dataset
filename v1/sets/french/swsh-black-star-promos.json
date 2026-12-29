@@ -2006,14 +2006,44 @@
       "variants": [
         {
           "id": "cosmos-holo",
-          "name": "Standard",
+          "name": "No stamp",
           "role": "standard",
           "finish": "cosmos_holo",
+          "tell": {
+            "text": "Holo foil of dots and circles of different sizes, like a night sky."
+          },
           "picture": {
             "front": {
               "image": "87890297d58eedee221ac21e283d855b"
             }
           }
+        },
+        {
+          "id": "cosmos-holo-ebgames-canada-stamp",
+          "name": "Ebgames canada stamp",
+          "role": "special",
+          "finish": "cosmos_holo",
+          "stamp": "ebgames_canada_stamp",
+          "differsFromStandard": {
+            "stamp": "ebgames_canada_stamp"
+          },
+          "tell": {
+            "text": "Holo foil of dots and circles of different sizes, like a night sky."
+          },
+          "picture": {
+            "front": {
+              "image": "d3472c4dedbeb851ea33a56322b02bc6"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "eb-games",
+              "name": "EB Games",
+              "category": "retailer_promotion",
+              "region": "Canada"
+            }
+          ]
         }
       ],
       "defaultVariant": "cosmos-holo",

@@ -11,8 +11,8 @@
   },
   "type": "promo",
   "language": "zh-Hans",
-  "actualTotal": 1,
-  "cardCount": 1,
+  "actualTotal": 2,
+  "cardCount": 2,
   "released": {
     "date": "2026-08-07"
   },
@@ -20,7 +20,7 @@
   "printedCode": null,
   "symbol": "ec39c726de040b59bf82dcf73e22e149",
   "description": {
-    "text": "ME Chinese Promos is for Simplified Chinese promos numbered with an M-P suffix. So far it holds one card, 001/M-P Pikachu, illustrated by DOM, with regulation mark J and an event mark beside its picture."
+    "text": "ME Chinese Promos is for Simplified Chinese promos that carry the M-P mark. So far it holds two cards, both with regulation mark J: 001/M-P Pikachu, illustrated by DOM, with an event mark beside its picture, and the Paradise Resort of the 2026 World Championships by Naoki Saito, which prints M-P and no number."
   },
   "cards": [
     {
@@ -88,6 +88,78 @@
       ],
       "defaultVariant": "plain",
       "painting": { "$kind": "painting", "id": "pikachu-xwdu" }
+    },
+    {
+      "$kind": "card",
+      "set": "zh-hans/me-chinese-promos",
+      "id": "m-p",
+      "name": "乐园度假地",
+      "englishName": "Paradise Resort",
+      "number": {
+        "printed": "M-P",
+        "short": "M-P"
+      },
+      "rarity": "Promo",
+      "regulationMark": "J",
+      "legality": {
+        "standard": "legal",
+        "expanded": "notLegal"
+      },
+      "cardType": "trainer",
+      "language": "zh-Hans",
+      "credit": "Naoki Saito",
+      "artists": [
+        {
+          "$kind": "artist",
+          "id": "naoki-saito",
+          "name": "Naoki Saito"
+        }
+      ],
+      "released": {
+        "date": "2026-08-28",
+        "sort": "2026-08-28.00 zh-hans/me-chinese-promos 00001"
+      },
+      "description": {
+        "text": "The Simplified Chinese print of Paradise Resort for the 2026 Pokémon World Championships, held from 28 to 30 August 2026 in San Francisco, where competitors got the card. Its picture by Naoki Saito, new for the event, carries the World Championships 2026 logo in gold foil."
+      },
+      "picture": {
+        "front": {
+          "image": "a35f6ef4a8e02aedcffe9b55a400d452",
+          "of": {
+            "$kind": "variant",
+            "set": "zh-hans/me-chinese-promos",
+            "card": "m-p",
+            "id": "non-holo-world-championships-2026-stamp"
+          }
+        }
+      },
+      "variants": [
+        {
+          "id": "non-holo-world-championships-2026-stamp",
+          "name": "Standard",
+          "role": "standard",
+          "finish": "non_holo",
+          "stamp": "world_championships_2026_stamp",
+          "tell": {
+            "text": "A \"WORLD CHAMPIONSHIPS 2026\" logo printed in the picture."
+          },
+          "picture": {
+            "front": {
+              "image": "a35f6ef4a8e02aedcffe9b55a400d452"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "world-championships-2026",
+              "name": "World Championships 2026",
+              "category": "event"
+            }
+          ]
+        }
+      ],
+      "defaultVariant": "non-holo-world-championships-2026-stamp",
+      "painting": { "$kind": "painting", "id": "paradise-resort-xeuo" }
     }
   ]
 }

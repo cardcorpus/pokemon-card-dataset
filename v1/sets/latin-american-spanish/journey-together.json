@@ -151,7 +151,7 @@
       "catalog": "zh-hans",
       "relation": "merged_into",
       "direction": "incoming",
-      "sameCardCount": 22
+      "sameCardCount": 23
     },
     {
       "$kind": "set",
@@ -5066,6 +5066,31 @@
             "image": "9154c359c2f5ba785233bd330f336629",
             "mask": "bfabdac77ad46b66db1c46828f483b07"
           }
+        },
+        {
+          "id": "pixel-cosmos-holo",
+          "name": "Pixel cosmos holo",
+          "role": "special",
+          "finish": "pixel_cosmos_holo",
+          "differsFromStandard": {
+            "finish": "pixel_cosmos_holo"
+          },
+          "tell": {
+            "text": "Cosmos foil whose dots and circles are blocky, as if made of pixels, not smooth."
+          },
+          "picture": {
+            "front": {
+              "image": "3b0ee703fd49b2258b3023116897c0fc"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "iono-s-bellibolt-ex-premium-collection",
+              "name": "Iono's Bellibolt ex Premium Collection",
+              "category": "product_promotion"
+            }
+          ]
         }
       ],
       "defaultVariant": "non-holo",
@@ -14254,6 +14279,39 @@
               }
             }
           }
+        },
+        {
+          "id": "reverse-holo-30th-anniversary-stamp",
+          "name": "30th anniversary stamp",
+          "role": "special",
+          "finish": "reverse_holo",
+          "stamp": "30th_anniversary_stamp",
+          "differsFromStandard": {
+            "finish": "reverse_holo",
+            "stamp": "30th_anniversary_stamp"
+          },
+          "tell": {
+            "text": "The 30th anniversary logo on the card."
+          },
+          "picture": {
+            "front": {
+              "image": "4d49f2aa487a406854f369f1d8efab61"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "30th-celebration-battle-deck-espeon-ex",
+              "name": "30th Celebration Battle Deck—Espeon ex",
+              "category": "product_promotion"
+            },
+            {
+              "$kind": "distribution",
+              "id": "30th-celebration-battle-deck-umbreon-ex",
+              "name": "30th Celebration Battle Deck—Umbreon ex",
+              "category": "product_promotion"
+            }
+          ]
         }
       ],
       "defaultVariant": "non-holo",
@@ -15728,9 +15786,12 @@
       "variants": [
         {
           "id": "holo",
-          "name": "Standard",
+          "name": "No stamp",
           "role": "standard",
           "finish": "holo",
+          "tell": {
+            "text": "The picture shines; the rest of the card doesn't."
+          },
           "picture": {
             "front": {
               "image": "703aa8d2c71e49da4eee23a910c69463"
@@ -15742,6 +15803,32 @@
             "image": "703aa8d2c71e49da4eee23a910c69463",
             "mask": "4b50958a4be027ec14e749e714cae8b0"
           }
+        },
+        {
+          "id": "holo-journey-together-stamp",
+          "name": "Journey Together stamp",
+          "role": "special",
+          "finish": "holo",
+          "stamp": "journey_together_stamp",
+          "differsFromStandard": {
+            "stamp": "journey_together_stamp"
+          },
+          "tell": {
+            "text": "The Journey Together logo stamped on the picture."
+          },
+          "picture": {
+            "front": {
+              "image": "3c0d89ea51e934223c5d85ceda730d58"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "journey-together-enhanced-booster-display-box",
+              "name": "Journey Together Enhanced Booster Display Box",
+              "category": "product_promotion"
+            }
+          ]
         }
       ],
       "defaultVariant": "holo",

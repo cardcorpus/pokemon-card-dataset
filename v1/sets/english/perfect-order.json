@@ -6444,9 +6444,12 @@
       "variants": [
         {
           "id": "holo",
-          "name": "Standard",
+          "name": "No stamp",
           "role": "standard",
           "finish": "holo",
+          "tell": {
+            "text": "The picture shines; the rest of the card doesn't."
+          },
           "picture": {
             "front": {
               "image": "b9da601785b101c9c109cd3611f09d8f"
@@ -6464,6 +6467,33 @@
               "id": "deck-crafter-s-collection-2026",
               "name": "Deck Crafter's Collection 2026",
               "category": "product_promotion"
+            }
+          ]
+        },
+        {
+          "id": "holo-ultra-ball-league-stamp",
+          "name": "Ultra Ball League stamp",
+          "role": "special",
+          "finish": "holo",
+          "stamp": "ultra_ball_league_stamp",
+          "differsFromStandard": {
+            "stamp": "ultra_ball_league_stamp"
+          },
+          "tell": {
+            "text": "The Pokémon \"ULTRA BALL LEAGUE\" logo printed at the side of the picture, on tournament participation prizes."
+          },
+          "picture": {
+            "front": {
+              "image": "1ef5334a1a177cb0052e8bf81a9f1182"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "ultra-ball-league",
+              "name": "Ultra Ball League",
+              "category": "event",
+              "as": "prize"
             }
           ]
         }

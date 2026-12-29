@@ -2559,9 +2559,12 @@
       "variants": [
         {
           "id": "holo",
-          "name": "Standard",
+          "name": "No stamp",
           "role": "standard",
           "finish": "holo",
+          "tell": {
+            "text": "The picture shines; the rest of the card doesn't."
+          },
           "picture": {
             "front": {
               "image": "223f1a27b3513964fc43fcda858db994"
@@ -2574,6 +2577,39 @@
             "mask": "7ccc61002f2f5a6c60ed066455224699",
             "etch": "17dd0b644374b472fdb61f698e288eab"
           }
+        },
+        {
+          "id": "holo-premier-ball-league-stamp",
+          "name": "Premier Ball League stamp",
+          "role": "special",
+          "finish": "holo",
+          "stamp": "premier_ball_league_stamp",
+          "differsFromStandard": {
+            "stamp": "premier_ball_league_stamp"
+          },
+          "tell": {
+            "text": "The Pokémon \"PREMIER BALL LEAGUE\" logo printed at the side of the picture, on tournament participation prizes."
+          },
+          "picture": {
+            "front": {
+              "image": "223f1a27b3513964fc43fcda858db994",
+              "of": {
+                "$kind": "variant",
+                "set": "english/chaos-rising",
+                "card": "022",
+                "id": "holo"
+              }
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "premier-ball-league",
+              "name": "Premier Ball League",
+              "category": "event",
+              "as": "prize"
+            }
+          ]
         }
       ],
       "defaultVariant": "holo",

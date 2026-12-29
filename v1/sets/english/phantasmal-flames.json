@@ -2153,9 +2153,12 @@
       "variants": [
         {
           "id": "holo",
-          "name": "Standard",
+          "name": "No stamp",
           "role": "standard",
           "finish": "holo",
+          "tell": {
+            "text": "The picture shines; the rest of the card doesn't."
+          },
           "picture": {
             "front": {
               "image": "ccaf4b3bb072b32e212052df25a66144"
@@ -2167,6 +2170,33 @@
             "image": "135adfac1d8c6832c26f9f72864eac37",
             "mask": "2077e17bea0a34510875d050472d54b1"
           }
+        },
+        {
+          "id": "holo-great-ball-league-stamp",
+          "name": "Great Ball League stamp",
+          "role": "special",
+          "finish": "holo",
+          "stamp": "great_ball_league_stamp",
+          "differsFromStandard": {
+            "stamp": "great_ball_league_stamp"
+          },
+          "tell": {
+            "text": "The Pokémon \"GREAT BALL LEAGUE\" logo printed at the side of the picture, on tournament participation prizes."
+          },
+          "picture": {
+            "front": {
+              "image": "6a2ffacdbb0d28720175a2578cb38773"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "great-ball-league",
+              "name": "Great Ball League",
+              "category": "event",
+              "as": "prize"
+            }
+          ]
         }
       ],
       "defaultVariant": "holo",
@@ -9634,6 +9664,33 @@
               }
             }
           }
+        },
+        {
+          "id": "cosmos-holo-great-ball-league-stamp",
+          "name": "Great Ball League stamp",
+          "role": "special",
+          "finish": "cosmos_holo",
+          "stamp": "great_ball_league_stamp",
+          "differsFromStandard": {
+            "finish": "cosmos_holo",
+            "stamp": "great_ball_league_stamp"
+          },
+          "tell": {
+            "text": "The Pokémon \"GREAT BALL LEAGUE\" logo printed at the side of the picture, on tournament participation prizes."
+          },
+          "picture": {
+            "front": {
+              "image": "8d85545bf5fbe67f76b2b13473deba5a"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "great-ball-league",
+              "name": "Great Ball League",
+              "category": "event"
+            }
+          ]
         }
       ],
       "defaultVariant": "non-holo",

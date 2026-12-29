@@ -10520,6 +10520,9 @@
           "name": "Standard",
           "role": "standard",
           "finish": "holo",
+          "tell": {
+            "text": "The picture shines; the rest of the card doesn't."
+          },
           "picture": {
             "front": {
               "image": "68bf541986b9e09d6d1bab8524c44f8e"
@@ -10531,6 +10534,33 @@
             "image": "68bf541986b9e09d6d1bab8524c44f8e",
             "mask": "fec0e8934085f92d73a704f65b8ce886"
           }
+        },
+        {
+          "id": "reverse-holo-30th-anniversary-stamp",
+          "name": "30th anniversary stamp",
+          "role": "special",
+          "finish": "reverse_holo",
+          "stamp": "30th_anniversary_stamp",
+          "differsFromStandard": {
+            "finish": "reverse_holo",
+            "stamp": "30th_anniversary_stamp"
+          },
+          "tell": {
+            "text": "The 30th anniversary logo on the card."
+          },
+          "picture": {
+            "front": {
+              "image": "4d951abcc6955a2c5defd930215a65f5"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "30th-celebration-battle-deck-espeon-ex",
+              "name": "30th Celebration Battle Deck—Espeon ex",
+              "category": "product_promotion"
+            }
+          ]
         }
       ],
       "defaultVariant": "holo",

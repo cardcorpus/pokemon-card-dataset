@@ -1136,6 +1136,61 @@
             "image": "da9371e6a765883eed4c33291048ae58",
             "mask": "28b1917372c04918429d3e04753e054c"
           }
+        },
+        {
+          "id": "cosmos-holo-judge-premier-ball-league-stamp",
+          "name": "Judge premier ball league stamp",
+          "role": "special",
+          "finish": "cosmos_holo",
+          "stamp": "judge_premier_ball_league_stamp",
+          "differsFromStandard": {
+            "finish": "cosmos_holo",
+            "stamp": "judge_premier_ball_league_stamp"
+          },
+          "tell": {
+            "text": "Holo foil of dots and circles of different sizes, like a night sky."
+          },
+          "picture": {
+            "front": {
+              "image": "6dffca3fd6db2955f5940ee7a2d437cb"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "premier-ball-league",
+              "name": "Premier Ball League",
+              "category": "event",
+              "as": "staff"
+            }
+          ]
+        },
+        {
+          "id": "cosmos-holo-premier-ball-league-stamp",
+          "name": "Premier Ball League stamp",
+          "role": "special",
+          "finish": "cosmos_holo",
+          "stamp": "premier_ball_league_stamp",
+          "differsFromStandard": {
+            "finish": "cosmos_holo",
+            "stamp": "premier_ball_league_stamp"
+          },
+          "tell": {
+            "text": "The Pokémon \"PREMIER BALL LEAGUE\" logo printed at the side of the picture, on tournament participation prizes."
+          },
+          "picture": {
+            "front": {
+              "image": "fc3a35070d64c1ab8ef60b6f35998211"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "premier-ball-league",
+              "name": "Premier Ball League",
+              "category": "event"
+            }
+          ]
         }
       ],
       "defaultVariant": "non-holo",
@@ -3446,9 +3501,10 @@
           "id": "holo-prerelease",
           "name": "Prerelease stamp",
           "role": "special",
-          "finish": "holo",
+          "finish": "cosmos_holo",
           "stamp": "prerelease",
           "differsFromStandard": {
+            "finish": "cosmos_holo",
             "stamp": "prerelease"
           },
           "tell": {
@@ -3458,6 +3514,12 @@
             "front": {
               "image": "6ca73a2d1ccc6645070caeff86ed4ef8"
             }
+          },
+          "foil": {
+            "effect": "cosmos",
+            "area": "holo",
+            "image": "5855e95e5d6e89dd85472fba68310248",
+            "mask": "de66c6b5654e9d99a37d34642e8ebf49"
           },
           "distributions": [
             {
@@ -3475,9 +3537,10 @@
           "id": "holo-staff-prerelease",
           "name": "Staff Prerelease stamp",
           "role": "special",
-          "finish": "holo",
+          "finish": "cosmos_holo",
           "stamp": "staff_prerelease",
           "differsFromStandard": {
+            "finish": "cosmos_holo",
             "stamp": "staff_prerelease"
           },
           "tell": {
@@ -5054,9 +5117,10 @@
           "id": "holo-prerelease",
           "name": "Prerelease stamp",
           "role": "special",
-          "finish": "holo",
+          "finish": "cosmos_holo",
           "stamp": "prerelease",
           "differsFromStandard": {
+            "finish": "cosmos_holo",
             "stamp": "prerelease"
           },
           "tell": {
@@ -5066,6 +5130,12 @@
             "front": {
               "image": "d1de4cfa9f202b25c92c970689de18a7"
             }
+          },
+          "foil": {
+            "effect": "cosmos",
+            "area": "holo",
+            "image": "5b85d231408659762028b0c04cc74418",
+            "mask": "52b73bb7290fb9f947d230f524096bc8"
           },
           "distributions": [
             {
@@ -5083,9 +5153,10 @@
           "id": "holo-staff-prerelease",
           "name": "Staff Prerelease stamp",
           "role": "special",
-          "finish": "holo",
+          "finish": "cosmos_holo",
           "stamp": "staff_prerelease",
           "differsFromStandard": {
+            "finish": "cosmos_holo",
             "stamp": "staff_prerelease"
           },
           "tell": {
@@ -7245,6 +7316,31 @@
               "category": "retailer_promotion"
             }
           ]
+        },
+        {
+          "id": "non-holo",
+          "name": "Non-holo",
+          "role": "special",
+          "finish": "non_holo",
+          "differsFromStandard": {
+            "finish": "non_holo"
+          },
+          "tell": {
+            "text": "No foil anywhere on the card."
+          },
+          "picture": {
+            "front": {
+              "image": "f019d54d48589386a335e833f399356c"
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "pokemon-league-battle-box-october-2026",
+              "name": "Pokémon League Battle Box (October 2026)",
+              "category": "program"
+            }
+          ]
         }
       ],
       "defaultVariant": "holo",
@@ -8430,6 +8526,37 @@
             "image": "97e0aa7757f564c997662caea6588a03",
             "mask": "b5602aac0ace3735c7ab038379e17722"
           }
+        },
+        {
+          "id": "non-holo",
+          "name": "Non-holo",
+          "role": "special",
+          "finish": "non_holo",
+          "differsFromStandard": {
+            "finish": "non_holo"
+          },
+          "tell": {
+            "text": "No foil anywhere on the card."
+          },
+          "picture": {
+            "front": {
+              "image": "83f43ff242122325230b0e17052bd583",
+              "of": {
+                "$kind": "variant",
+                "set": "english/destined-rivals",
+                "card": "082",
+                "id": "holo"
+              }
+            }
+          },
+          "distributions": [
+            {
+              "$kind": "distribution",
+              "id": "pokemon-league-battle-box-october-2026",
+              "name": "Pokémon League Battle Box (October 2026)",
+              "category": "program"
+            }
+          ]
         }
       ],
       "defaultVariant": "holo",
@@ -8965,10 +9092,10 @@
           "id": "holo-staff-prerelease",
           "name": "Staff Prerelease stamp",
           "role": "special",
-          "finish": "holo",
+          "finish": "cosmos_holo",
           "stamp": "staff_prerelease",
           "differsFromStandard": {
-            "finish": "holo",
+            "finish": "cosmos_holo",
             "stamp": "staff_prerelease"
           },
           "tell": {
@@ -9935,9 +10062,10 @@
           "id": "holo-prerelease",
           "name": "Prerelease stamp",
           "role": "special",
-          "finish": "holo",
+          "finish": "cosmos_holo",
           "stamp": "prerelease",
           "differsFromStandard": {
+            "finish": "cosmos_holo",
             "stamp": "prerelease"
           },
           "tell": {
@@ -9964,9 +10092,10 @@
           "id": "holo-staff-prerelease",
           "name": "Staff Prerelease stamp",
           "role": "special",
-          "finish": "holo",
+          "finish": "cosmos_holo",
           "stamp": "staff_prerelease",
           "differsFromStandard": {
+            "finish": "cosmos_holo",
             "stamp": "staff_prerelease"
           },
           "tell": {
