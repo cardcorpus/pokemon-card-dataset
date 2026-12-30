@@ -5,11 +5,11 @@ covering every language they have been printed in: every set, every card, its pr
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-12-29**. It holds:
+This snapshot was published on **2026-12-30**. It holds:
 
 - 2,350 sets
 - 231,635 cards
-- 337,462 variants (holo, reverse holo, stamps and the like)
+- 337,473 variants (holo, reverse holo, stamps and the like)
 - 953,148 links between the same card in different languages
 - 20,248 paintings shared across cards
 - 3,273 promo distributions

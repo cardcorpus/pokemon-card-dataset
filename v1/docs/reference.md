@@ -89,6 +89,8 @@ Every set of one catalog (`sets/english.json`, `sets/japanese.json` and so on, o
 | `sets[].printedTotal`? | integer | The total its card numbers print (the 102 of 4/102), where they print one. |
 | `sets[].actualTotal`? | integer | How many cards the set has by its own count, secret cards included, where known. |
 | `sets[].cardCount` | integer | How many cards the set has in its `cards`; always present, 0 included. |
+| `sets[].alsoIncludes`? | list of pointer → variant | Cards of other sets that came in this product too, a pointer to each variant: a Trainer Kit's own promos, whose printed numbers put them in the promo set. Each card is listed once, in the set its pointer names, and isn't in this set's `cards` or `cardCount`; add them for everything in the product. Absent where the set's `cards` are all of it. |
+| `sets[].alsoIncludes[].id` | string | The variant's id, unique among its card's variants. |
 | `sets[].released`? | object | When the set came out, as precisely as is known (https://pokemon.cardcorpus.com/v1/docs/guide.md#release-dates). |
 | `sets[].released.date`? | date | The date: 1999, 1999-06 or 1999-06-16. |
 | `sets[].released.inferred`? | `true` | `true` where the date is an estimate: no page dates the set's print in its language, so its year is borrowed from another language's print (https://pokemon.cardcorpus.com/v1/docs/guide.md#release-dates). Absent otherwise. |
@@ -124,6 +126,8 @@ One set: its description, tell, print runs, versions and links, and every card w
 | `printedTotal`? | integer | The total its card numbers print (the 102 of 4/102), where they print one. |
 | `actualTotal`? | integer | How many cards the set has by its own count, secret cards included, where known. |
 | `cardCount` | integer | How many cards the set has in its `cards`; always present, 0 included. |
+| `alsoIncludes`? | list of pointer → variant | Cards of other sets that came in this product too, a pointer to each variant: a Trainer Kit's own promos, whose printed numbers put them in the promo set. Each card is listed once, in the set its pointer names, and isn't in this set's `cards` or `cardCount`; add them for everything in the product. Absent where the set's `cards` are all of it. |
+| `alsoIncludes[].id` | string | The variant's id, unique among its card's variants. |
 | `released`? | object | When the set came out, as precisely as is known (https://pokemon.cardcorpus.com/v1/docs/guide.md#release-dates). |
 | `released.date`? | date | The date: 1999, 1999-06 or 1999-06-16. |
 | `released.inferred`? | `true` | `true` where the date is an estimate: no page dates the set's print in its language, so its year is borrowed from another language's print (https://pokemon.cardcorpus.com/v1/docs/guide.md#release-dates). Absent otherwise. |

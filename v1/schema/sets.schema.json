@@ -171,6 +171,40 @@
             "type": "integer",
             "minimum": 0
           },
+          "alsoIncludes": {
+            "description": "Cards of other sets that came in this product too, a pointer to each variant: a Trainer Kit's own promos, whose printed numbers put them in the promo set. Each card is listed once, in the set its pointer names, and isn't in this set's `cards` or `cardCount`; add them for everything in the product. Absent where the set's `cards` are all of it.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "x-cc": {
+                "ref": "variant"
+              },
+              "required": [
+                "$kind",
+                "set",
+                "card",
+                "id"
+              ],
+              "properties": {
+                "$kind": {
+                  "description": "What the pointer points at: `variant`. index.json's `pointers` say where to find it (https://pokemon.cardcorpus.com/v1/docs/guide.md#pointers).",
+                  "const": "variant"
+                },
+                "set": {
+                  "description": "The set's id (sets/{catalog}.json).",
+                  "type": "string"
+                },
+                "card": {
+                  "description": "The card's id, unique in its set.",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The variant's id, unique among its card's variants.",
+                  "type": "string"
+                }
+              }
+            }
+          },
           "released": {
             "description": "When the set came out, as precisely as is known (https://pokemon.cardcorpus.com/v1/docs/guide.md#release-dates).",
             "type": "object",

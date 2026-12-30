@@ -158,6 +158,13 @@ A set file adds its description, print runs, versions, sections, links to
 other sets (`links`, set pointers with a `relation` of `equivalent`,
 `subset_of`, `merged_into` or `companion`) and every card (`cards`).
 
+A few products held cards that print another set's number: the 2018 Sun &
+Moon Trainer Kit's Alolan Sandslash half is 30 cards, two of them the promo
+SM127. Those are listed once, in the set whose number they print, and the
+product points at them in `alsoIncludes`, a variant pointer each. They
+aren't in the product's own `cards` or `cardCount`, so add them for
+everything it held.
+
 ## A card
 
 A card says where it is the same way wherever you meet it: `$kind`
