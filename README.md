@@ -5,12 +5,12 @@ covering every language they have been printed in: every set, every card, its pr
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-12-30**. It holds:
+This snapshot was published on **2026-12-30.2**. It holds:
 
-- 2,350 sets
-- 231,635 cards
-- 337,473 variants (holo, reverse holo, stamps and the like)
-- 953,148 links between the same card in different languages
+- 2,356 sets
+- 231,723 cards
+- 337,675 variants (holo, reverse holo, stamps and the like)
+- 953,420 links between the same card in different languages
 - 20,248 paintings shared across cards
 - 3,273 promo distributions
 - 1,025 Pokémon species
@@ -30,16 +30,16 @@ How much of each language is filled in, as of this snapshot:
 | Traditional Chinese | 137 | 15,265 | 99.5% | 100% | 99.9% | 96% |
 | Thai | 105 | 14,023 | 97% | 100% | 99% | 85% |
 | Indonesian | 96 | 14,140 | 98% | 100% | 99.9% | 94% |
-| French | 184 | 21,035 | 99.9% | 100% | 100% | 99.7% |
-| German | 179 | 21,022 | 99.7% | 100% | 100% | 99% |
-| Italian | 176 | 20,786 | 99% | 100% | 100% | 93% |
-| Spanish | 126 | 17,434 | 99% | 100% | 100% | 99% |
+| French | 186 | 21,063 | 99.9% | 100% | 100% | 99.6% |
+| German | 181 | 21,050 | 99.7% | 100% | 100% | 99% |
+| Italian | 176 | 20,790 | 99% | 100% | 100% | 93% |
+| Spanish | 128 | 17,462 | 99% | 100% | 100% | 99% |
 | Portuguese | 113 | 15,959 | 98% | 100% | 100% | 94% |
 | Latin American Spanish | 19 | 2,363 | 99.8% | 100% | 100% | 98% |
 | Dutch | 3 | 228 | 100% | 100% | 100% | 100% |
 | Russian | 10 | 1,073 | 97% | 100% | 100% | 10% |
 | Polish | 2 | 240 | 94% | 100% | 100% | 10% |
-| **All** | 2,350 | 231,635 | 99% | 99.9% | 99.9% | 95% |
+| **All** | 2,356 | 231,723 | 99% | 99.9% | 99.9% | 95% |
 
 **Picture** counts cards with a picture of their own. **Rarity** and
 **Illustrator** include cards that were checked and print none. **Card text**
@@ -55,7 +55,7 @@ lists the sets known to be printed in a language but not added yet.
 - **Download everything** at once from the
   [latest release](../../releases/latest), always at
   https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
-  (164 MB, 1586 MB unpacked) with a `SHA256SUMS` file.
+  (165 MB, 1587 MB unpacked) with a `SHA256SUMS` file.
 - **Query the live copy** at
   [pokemon.cardcorpus.com/v1/index.json](https://pokemon.cardcorpus.com/v1/index.json).
   It has the same layout and is updated more often than this repository.
