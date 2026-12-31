@@ -85,7 +85,8 @@ prices), and [`v1/docs/reference.md`](v1/docs/reference.md) lists every
 field of every file.
 
 Pictures are not included. Each picture is an id, and `v1/index.json`'s
-`pictures` turns it into an image url.
+`pictures` turns it into an image url. You can hotlink those urls or mirror
+the pictures: see [License and image use](https://www.cardcorpus.com/docs/license).
 
 To download every card picture at once, use
 [cardcorpus/pokemon-card-pictures](https://huggingface.co/datasets/cardcorpus/pokemon-card-pictures)
@@ -123,8 +124,13 @@ merged; an issue is the way to suggest a change.
 recognizes cards in photos, down to the exact print, and names them with this
 dataset's ids.
 
-## Licence
+## License and image use
 
-The data is licensed under [CC BY 4.0](LICENSE). Credit "CardCorpus" with a
-link to this repository or cardcorpus.com. See [NOTICE](NOTICE) for the
-trademarks and copyrights of others that the licence doesn't cover.
+Yes, you can use this commercially. The data is licensed under
+[CC BY 4.0](LICENSE): credit "CardCorpus" with a link to this repository or
+cardcorpus.com. You can also hotlink or mirror our card pictures, but the
+artwork belongs to its copyright owners, and we can't give permission for it.
+
+[License and image use](https://www.cardcorpus.com/docs/license) answers the
+usual questions. [NOTICE](NOTICE) lists the trademarks and copyrights of
+others that the license doesn't cover.
