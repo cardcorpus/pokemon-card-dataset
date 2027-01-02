@@ -5,7 +5,7 @@ covering every language they have been printed in: every set, every card, its pr
 the links between them (the same card in another language, reprints,
 shared paintings, Pokémon and characters, artists, distributions).
 
-This snapshot was published on **2026-12-30.2**. It holds:
+This snapshot was published on **2027-01-02**. It holds:
 
 - 2,356 sets
 - 231,723 cards
@@ -91,12 +91,27 @@ the pictures: see [License and image use](https://www.cardcorpus.com/docs/licens
 To download every card picture at once, use
 [cardcorpus/pokemon-card-pictures](https://huggingface.co/datasets/cardcorpus/pokemon-card-pictures)
 on Hugging Face: every picture as a 960 px AVIF beside its card ids, about
-15 GB of Parquet. It is copied from a dataset release, so cards added since
-may be missing.
+22 GB of Parquet. It is copied from a dataset release, so cards added since
+may be missing. The set logos, set symbols, Pokémon and holo foil layers are
+there too, in folders of their own.
 
 ```sh
-hf download cardcorpus/pokemon-card-pictures --repo-type dataset --local-dir cardcorpus-pictures
+hf download cardcorpus/pokemon-card-pictures --repo-type dataset --local-dir cardcorpus-pictures --include "data/*"
 ```
+
+## Hosting your own copy
+
+[`tools/mirror.py`](tools/mirror.py) copies the dataset and every picture to a
+folder any web server can serve, with the same paths as our hosts. Run it
+again to fetch only what is new. It needs Python 3.9 or later and nothing
+else.
+
+```sh
+python3 mirror.py cardcorpus --base-url https://cards.example.com
+```
+
+[Host your own copy](https://www.cardcorpus.com/docs/self-host) has the sizes,
+the options and a web server config.
 
 ## For coding agents
 

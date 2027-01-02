@@ -35,6 +35,7 @@ Paths below are relative to `v1/`. Read JSON, never scrape the website.
 |---|---|
 | Every set of a catalog | `sets/{catalog}.json` (`sets/english.json`, `sets/japanese.json`) |
 | A set's cards and each card's variants | `sets/{set}.json`, where a set id is like `english/base-set` |
+| Cards of other sets that came in the same product (a Trainer Kit's promo) | the set's `alsoIncludes`: pointers to variants, not counted in its `cardCount` |
 | Search, filter or sort every card of a catalog | `cards/{catalog}.json` (one compact list, about 8 MB) |
 | What a card prints (attacks, abilities, text, weakness, retreat) | `text/{set}.json` |
 | The same card in another language, reprints, parallels | the card's painting file, below |
@@ -62,9 +63,14 @@ Paths below are relative to `v1/`. Read JSON, never scrape the website.
   To download every card picture at once, use
   https://huggingface.co/datasets/cardcorpus/pokemon-card-pictures
   on Hugging Face: every picture as a 960 px AVIF beside its card ids, about
-  15 GB of Parquet (`hf download cardcorpus/pokemon-card-pictures
-  --repo-type dataset`). It is copied from a dataset release, so cards added
-  since may be missing. Don't fetch every picture from the image host.
+  22 GB of Parquet (`hf download cardcorpus/pokemon-card-pictures
+  --repo-type dataset --include "data/*"`). It is copied from a dataset
+  release, so cards added since may be missing. Set logos, set symbols and
+  Pokémon are in its `sets-and-pokemon/*`, holo foil layers in `foil/*`.
+  Don't write your own crawler for the image host: to host a copy of the
+  API and its pictures, use
+  https://raw.githubusercontent.com/cardcorpus/pokemon-card-dataset/main/tools/mirror.py
+  (https://www.cardcorpus.com/docs/self-host).
 - **Prices** are per set, keyed by card id then variant id:
   `https://prices.cardcorpus.com/{set}.json` (TCGplayer in USD, Cardmarket
   in EUR); one card's history is

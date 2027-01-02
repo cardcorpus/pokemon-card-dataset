@@ -346,8 +346,12 @@ a url: `sized` with `{id}` and a `{width}` from `widths` (240, 480 or
 To download every card picture at once, use
 [cardcorpus/pokemon-card-pictures](https://huggingface.co/datasets/cardcorpus/pokemon-card-pictures)
 on Hugging Face: every picture as a 960 px AVIF beside its card ids, about
-15 GB of Parquet. It is copied from a dataset release, so cards added since
-may be missing. Fetch single pictures from the image host.
+22 GB of Parquet. It is copied from a dataset release, so cards added since
+may be missing. The set logos, set symbols, Pokémon and holo foil layers are
+there too, in folders of their own. Fetch single pictures from the image host.
+
+To host your own copy of these files and their pictures, and keep it up to
+date, use the [mirror script](https://www.cardcorpus.com/docs/self-host).
 
 Pictures belong to variants. A card's `picture.front.image` is the picture
 to show for the card, and `picture.front.of` names the variant it is a
